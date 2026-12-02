@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="../huds/" rel="prev"/>
-<link href="../experimental/" rel="next"/>
+<link href="../styling-reference/" rel="next"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
 <title>Styling - Flow Unofficial Documentation</title>
@@ -473,6 +473,15 @@
 <nav aria-label="Selectors and States" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#named-and-unnamed-elements">
+<span class="md-ellipsis">
+      
+        Named and Unnamed Elements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#states">
 <span class="md-ellipsis">
       
@@ -596,8 +605,29 @@
 </ul>
 </nav>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#more-details">
+<span class="md-ellipsis">
+      
+        More Details
+      
+    </span>
+</a>
+</li>
 </ul>
 </nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../styling-reference/">
+<span class="md-ellipsis">
+    
+  
+    Styling Reference
+  
+
+    
+  </span>
+</a>
 </li>
 </ul>
 </nav>
@@ -828,6 +858,15 @@
 <nav aria-label="Selectors and States" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#named-and-unnamed-elements">
+<span class="md-ellipsis">
+      
+        Named and Unnamed Elements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#states">
 <span class="md-ellipsis">
       
@@ -951,6 +990,15 @@
 </ul>
 </nav>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#more-details">
+<span class="md-ellipsis">
+      
+        More Details
+      
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </div>
@@ -960,6 +1008,7 @@
 <article class="md-content__inner md-typeset">
 <h1 id="styling-forms">Styling Forms</h1>
 <p>Styles change how elements look: their colors, images, fonts, and so on. A style is a set of properties such as <code>bgcolor = "red"</code>, and which properties exist depends on the type of element. All of them are listed in the <a href="#property-reference">property reference</a> below.</p>
+<p>Flow does not draw anything itself. It writes Luanti <code>style[]</code> and <code>style_type[]</code> elements into the formspec, in front of the element they belong to, and Luanti applies them to the elements that come after them. Styles do not cascade: a style on a container does not reach its children. For the details, see the <a href="../styling-reference/">Styling Reference</a>.</p>
 <p>You can style a single element with the <code>style</code> field (the <a href="#inline-syntax">inline syntax</a>), or style many elements at once with the <a href="../functional-elements/#guistyle"><code>gui.Style</code></a> and <a href="../functional-elements/#guistyletype"><code>gui.StyleType</code></a> elements (see <a href="#separate-style-elements">Separate Style Elements</a>).</p>
 <p>Which one to use:</p>
 <table>
@@ -1009,7 +1058,8 @@
 </span><span id="__span-0-13"><span class="p">}</span>
 </span></code></pre></div>
 <p><img alt="Screenshot" src="../images/sbz/078_styling_inline-syntax.png"/></p>
-<p>Properties directly inside <code>style</code> always apply. A <code>sel</code> entry only applies in the listed <a href="#states">states</a>, and <code>$</code> stands for the element itself (so <code>"$hovered+pressed"</code> is <code>"button:hovered+pressed"</code> for an unnamed button). Separate states with a comma to match <em>any</em> of them, or join them with <code>+</code> to require <em>all</em> of them. Every comma-separated entry needs its own <code>$</code>, or it is skipped with a logged warning.</p>
+<p>Properties directly inside <code>style</code> always apply. Each entry in the list part of the table is a <em>substyle</em>: it has a <code>sel</code> and its own properties, which only apply in the listed <a href="#states">states</a>. You can mix properties and any number of substyles in one table, and every substyle needs a <code>sel</code>.</p>
+<p><code>$</code> in <code>sel</code> stands for the element itself, so <code>"$hovered+pressed"</code> becomes <code>"button:hovered+pressed"</code> for an unnamed button. Separate entries with a comma to match <em>any</em> of them, or join states with <code>+</code> (no spaces) to require <em>all</em> of them. Every comma-separated entry needs its own <code>$</code>, or it is skipped with a logged warning. See <a href="#named-and-unnamed-elements">Named and Unnamed Elements</a> for how the selector is built.</p>
 <p>If you need to style multiple elements, you can reuse the <code>style</code> table:</p>
 <div class="language-lua highlight"><pre><span></span><code><span id="__span-1-1"><span class="kd">local</span><span class="w"> </span><span class="nv">my_style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-1-2">
@@ -1024,7 +1074,7 @@
 <p><img alt="Screenshot" src="../images/sbz/079_styling_inline-syntax-2.png"/></p>
 <div class="admonition warning">
 <p class="admonition-title">Styling an unnamed element can undo other styles</p>
-<p>Luanti can only style unnamed elements by their type, so flow applies the style to every element of that type and then resets those properties to their defaults straight after the element. This also undoes any earlier <code>gui.StyleType</code> for the same properties, for every element of that type that comes after. Give the element a <code>name</code> to avoid this.</p>
+<p>Luanti can only style unnamed elements by their type, so flow applies the style to every element of that type and then resets those properties to their defaults straight after the element. This also undoes any earlier <code>gui.StyleType</code> for the same properties, for every element of that type that comes after. Give the element a <code>name</code> to avoid this (an element with <code>on_event</code> and no <code>name</code> already counts as named, see <a href="#named-and-unnamed-elements">Named and Unnamed Elements</a>).</p>
 </div>
 <p>In this form, button A is blue because of the <code>gui.StyleType</code>, button B is red, and button C is not blue: the style on B reset <code>bgcolor</code> for every button after it. Button D has a <code>name</code>, so its style is applied to it alone and nothing is reset:</p>
 <div class="language-lua highlight"><pre><span></span><code><span id="__span-2-1"><span class="nv">gui</span><span class="p">.</span><span class="py">VBox</span><span class="w"> </span><span class="p">{</span>
@@ -1084,8 +1134,38 @@
 </span><span id="__span-4-16"><span class="kr">end</span><span class="p">)</span>
 </span></code></pre></div>
 <p><img alt="Screenshot" src="../images/sbz/082_styling_selectors-and-states.png"/></p>
+<h3 id="named-and-unnamed-elements">Named and Unnamed Elements</h3>
+<p>How flow builds the selector depends on whether the element has a <code>name</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Written as</th>
+<th>Resets afterwards?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Has a <code>name</code>, such as <code>"play"</code></td>
+<td><code>style[play;...]</code>, and <code>sel = "$hovered"</code> gives <code>play:hovered</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>No <code>name</code></td>
+<td><code>style_type[button;...]</code>, and <code>sel = "$hovered"</code> gives <code>button:hovered</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The same rules apply to <code>gui.Style</code> (names) and <code>gui.StyleType</code> (types) when you write them yourself. Some things to know:</p>
+<ul>
+<li>An element with <code>on_event</code> and no <code>name</code> is given an automatic name, so it counts as named.</li>
+<li>Luanti looks up some elements by something other than their <code>name</code>, so a named style never reaches them: <code>gui.Label</code>, <code>gui.Vertlabel</code>, <code>gui.Box</code>, <code>gui.List</code>, and <code>gui.ItemImage</code> (no name at all) and <code>gui.Image</code> (the texture name). Leave <code>name</code> off these when using the inline <code>style</code>, or use <code>gui.StyleType</code>.</li>
+<li>A style on a container such as <code>gui.VBox</code> does nothing. Style the children.</li>
+<li>A <a href="../functional-elements/#guilabel">stretched label</a> (<code>expand</code> or <code>align_h</code> of <code>"fill"</code> or <code>"center"</code>) is drawn as an <code>image_button</code>, and its style is applied to that button instead, so <code>gui.StyleType { selectors = { "label" } }</code> does not affect it.</li>
+</ul>
 <h3 id="states">States</h3>
-<p>Every element has the <code>default</code> state, which is the same as not giving any state. Buttons (<code>gui.Button</code>, <code>gui.ButtonExit</code>, <code>gui.ImageButton</code>, <code>gui.ItemImageButton</code>) also have these states:</p>
+<p>Every element has the <code>default</code> state, which is the same as not giving any state. Only buttons (<code>gui.Button</code>, <code>gui.ButtonExit</code>, <code>gui.ButtonURL</code>, <code>gui.ButtonUrlExit</code>, <code>gui.ImageButton</code>, <code>gui.ImageButtonExit</code>, <code>gui.ItemImageButton</code>) also have these states. A state on any other element is accepted and never used:</p>
 <table>
 <thead>
 <tr>
@@ -1108,6 +1188,7 @@
 </tr>
 </tbody>
 </table>
+<p>These are the only states Luanti knows. Others such as <code>disabled</code> are skipped, and so is a state written with spaces (<code>"$hovered + pressed"</code>).</p>
 <h3 id="element-types">Element Types</h3>
 <p>These are the types that can be styled. A type that "inherits" from another also uses the styles set for the other type, for example a style set on <code>image</code> also applies to <code>animated_image</code>.</p>
 <table>
@@ -1137,7 +1218,12 @@
 <tr>
 <td><code>button_url</code></td>
 <td><code>gui.ButtonURL</code></td>
-<td>Not valid, style by <code>name</code></td>
+<td><code>button</code></td>
+</tr>
+<tr>
+<td><code>button_url_exit</code></td>
+<td><code>gui.ButtonUrlExit</code></td>
+<td><code>button</code></td>
 </tr>
 <tr>
 <td><code>button_exit</code></td>
@@ -1172,7 +1258,7 @@
 <tr>
 <td><code>image_button_exit</code></td>
 <td><code>gui.ImageButtonExit</code></td>
-<td>Not valid, style by <code>name</code></td>
+<td></td>
 </tr>
 <tr>
 <td><code>item_image</code></td>
@@ -1180,9 +1266,14 @@
 <td>Only supports <code>noclip</code></td>
 </tr>
 <tr>
+<td><code>hypertext</code></td>
+<td><code>gui.Hypertext</code></td>
+<td>Only supports <code>sound</code></td>
+</tr>
+<tr>
 <td><code>item_image_button</code></td>
 <td><code>gui.ItemImageButton</code></td>
-<td></td>
+<td><code>image_button</code></td>
 </tr>
 <tr>
 <td><code>label</code></td>
@@ -1237,9 +1328,9 @@
 </tbody>
 </table>
 <p>Luanti also lists <code>hypertip</code>, but flow has no element for it, see <a href="../not-supported/#missing-elements">Unsupported Features</a>. The <code>item_image</code> type only supports <code>noclip</code> (see <a href="#other-elements">Other Elements</a>).</p>
-<div class="admonition warning">
-<p class="admonition-title"><code>gui.StyleType</code> does not work for some types</p>
-<p>Types marked "Not valid" are not in Luanti's list of types, so a <code>gui.StyleType</code> for them does nothing: give those elements a <code>name</code> and style them with <code>gui.Style</code> or the inline syntax.</p>
+<div class="admonition note">
+<p class="admonition-title">URL and exit buttons</p>
+<p>Luanti's own list of types does not include <code>button_url</code>, <code>button_url_exit</code>, or <code>image_button_exit</code>. Judging from its source, it matches a <code>gui.StyleType</code> on these types anyway (and <code>button_url</code> and <code>button_url_exit</code> also use the <code>button</code> styles), but this has not been tried in a running game. Style them by <code>name</code> if you need to be sure.</p>
 </div>
 <h2 id="property-reference">Property Reference</h2>
 <p>Colors are described in <a href="../common-aspects/#colors">Common Aspects</a>, and textures are image file names. A "2D vector" is written as a string such as <code>"1,2"</code>. Properties that only list a type of element are not valid on other elements, and an unknown property is ignored.</p>
@@ -1254,7 +1345,7 @@
 <tbody>
 <tr>
 <td><code>noclip</code></td>
-<td>Boolean. Set to <code>true</code> to let the element be drawn outside the area of the form. Default <code>false</code>.</td>
+<td>Boolean. Set to <code>true</code> to let the element be drawn outside the area of the form. Default <code>false</code> (<code>true</code> for <code>gui.Tabheader</code>). Has no effect on <code>gui.Hypertext</code> or containers.</td>
 </tr>
 </tbody>
 </table>
@@ -1415,11 +1506,11 @@
 <tbody>
 <tr>
 <td><code>colors</code></td>
-<td>Color of the corners of the box. Default <code>black</code>.</td>
+<td>Color of the corners of the box. Default transparent.</td>
 </tr>
 <tr>
 <td><code>bordercolors</code></td>
-<td>Color of the borders of the box. Default <code>black</code>.</td>
+<td>Color of the borders of the box. Default transparent.</td>
 </tr>
 <tr>
 <td><code>borderwidths</code></td>
@@ -1478,8 +1569,14 @@
 <td><code>gui.Image</code>, <code>gui.AnimatedImage</code>, <code>gui.ItemImage</code>, <code>gui.Scrollbar</code></td>
 <td>Only <code>noclip</code>.</td>
 </tr>
+<tr>
+<td><code>gui.Hypertext</code></td>
+<td>Only <code>sound</code>. The background and border properties Luanti lists for hypertext belong to <code>hypertip</code>, which flow does not have.</td>
+</tr>
 </tbody>
 </table>
+<h2 id="more-details">More Details</h2>
+<p><a href="../styling-reference/">Styling Reference</a> describes how flow turns the <code>style</code> field into formspec elements, exactly how <code>sel</code> is parsed, what Luanti does with the result, and a few quirks (including known bugs) that are not worth knowing for everyday use.</p>
 </article>
 </div>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
@@ -1500,13 +1597,13 @@
               </div>
 </div>
 </a>
-<a aria-label="Next: Experimental" class="md-footer__link md-footer__link--next" href="../experimental/">
+<a aria-label="Next: Styling Reference" class="md-footer__link md-footer__link--next" href="../styling-reference/">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                Experimental
+                Styling Reference
               </div>
 </div>
 <div class="md-footer__button md-icon">

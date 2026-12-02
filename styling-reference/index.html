@@ -1,0 +1,1702 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../styling/" rel="prev"/>
+<link href="../experimental/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<title>Styling Reference - Flow Unofficial Documentation</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../css/print-site.css" rel="stylesheet"/>
+<link href="../css/print-site-material.css" rel="stylesheet"/>
+<link href="../extra.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../pdf/document.pdf" rel="alternate" title="PDF" type="application/pdf"/></head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#styling-reference">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Flow Unofficial Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="Flow Unofficial Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Flow Unofficial Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Styling Reference
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<a class="md-header-nav__button md-icon" href="../pdf/document.pdf" title="PDF">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M128,0c-17.6,0-32,14.4-32,32v448c0,17.6,14.4,32,32,32h320c17.6,0,32-14.4,32-32V128L352,0H128z" fill="#E2E5E7"></path>
+<path d="m384 128h96l-128-128v96c0 17.6 14.4 32 32 32z" fill="#B0B7BD"></path>
+<polygon fill="#CAD1D8" points="480 224 384 128 480 128"></polygon>
+<path d="M416,416c0,8.8-7.2,16-16,16H48c-8.8,0-16-7.2-16-16V256c0-8.8,7.2-16,16-16h352c8.8,0,16,7.2,16,16  V416z" fill="#F15642"></path>
+<g fill="#fff">
+<path d="m101.74 303.15c0-4.224 3.328-8.832 8.688-8.832h29.552c16.64 0 31.616 11.136 31.616 32.48 0 20.224-14.976 31.488-31.616 31.488h-21.36v16.896c0 5.632-3.584 8.816-8.192 8.816-4.224 0-8.688-3.184-8.688-8.816v-72.032zm16.88 7.28v31.872h21.36c8.576 0 15.36-7.568 15.36-15.504 0-8.944-6.784-16.368-15.36-16.368h-21.36z"></path>
+<path d="m196.66 384c-4.224 0-8.832-2.304-8.832-7.92v-72.672c0-4.592 4.608-7.936 8.832-7.936h29.296c58.464 0 57.184 88.528 1.152 88.528h-30.448zm8.064-72.912v57.312h21.232c34.544 0 36.08-57.312 0-57.312h-21.232z"></path>
+<path d="m303.87 312.11v20.336h32.624c4.608 0 9.216 4.608 9.216 9.072 0 4.224-4.608 7.68-9.216 7.68h-32.624v26.864c0 4.48-3.184 7.92-7.664 7.92-5.632 0-9.072-3.44-9.072-7.92v-72.672c0-4.592 3.456-7.936 9.072-7.936h44.912c5.632 0 8.96 3.344 8.96 7.936 0 4.096-3.328 8.704-8.96 8.704h-37.248v0.016z"></path>
+</g>
+<path d="m400 432h-304v16h304c8.8 0 16-7.2 16-16v-16c0 8.8-7.2 16-16 16z" fill="#CAD1D8"></path>
+</svg>
+</a></nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Flow Unofficial Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="Flow Unofficial Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    Flow Unofficial Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../introduction/">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../updating-forms/">
+<span class="md-ellipsis">
+    
+  
+    Updating Forms
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../glossary/">
+<span class="md-ellipsis">
+    
+  
+    Terms Used
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Layout
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../layout-elements/">
+<span class="md-ellipsis">
+    
+  
+    Layout Elements
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../padding/">
+<span class="md-ellipsis">
+    
+  
+    Padding and Spacing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hiding-elements/">
+<span class="md-ellipsis">
+    
+  
+    Hiding Elements
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../manual-positioning/">
+<span class="md-ellipsis">
+    
+  
+    Manual Positioning
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Elements
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Elements
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../common-aspects/">
+<span class="md-ellipsis">
+    
+  
+    Common Aspects
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../functional-elements/">
+<span class="md-ellipsis">
+    
+  
+    Functional Elements
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hypertext/">
+<span class="md-ellipsis">
+    
+  
+    Hypertext Markup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tooltips/">
+<span class="md-ellipsis">
+    
+  
+    Tooltips
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Display
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Display
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../inventory/">
+<span class="md-ellipsis">
+    
+  
+    Inventory
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../huds/">
+<span class="md-ellipsis">
+    
+  
+    HUDs
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../styling/">
+<span class="md-ellipsis">
+    
+  
+    Styling
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Styling Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Styling Reference
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#terms">
+<span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#from-flowmake_gui-to-a-formspec">
+<span class="md-ellipsis">
+      
+        From flow.make_gui() to a formspec
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-style-table">
+<span class="md-ellipsis">
+      
+        The style table
+      
+    </span>
+</a>
+<nav aria-label="The style table" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-each-part-becomes">
+<span class="md-ellipsis">
+      
+        What each part becomes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sel">
+<span class="md-ellipsis">
+      
+        sel
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#named-and-unnamed-elements">
+<span class="md-ellipsis">
+      
+        Named and Unnamed Elements
+      
+    </span>
+</a>
+<nav aria-label="Named and Unnamed Elements" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elements-that-ignore-names">
+<span class="md-ellipsis">
+      
+        Elements that ignore names
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-label-hack">
+<span class="md-ellipsis">
+      
+        The label hack
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-flow-does-and-what-the-engine-does">
+<span class="md-ellipsis">
+      
+        What Flow does and what the engine does
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#values">
+<span class="md-ellipsis">
+      
+        Values
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-the-engine-does-with-styles">
+<span class="md-ellipsis">
+      
+        What the engine does with styles
+      
+    </span>
+</a>
+<nav aria-label="What the engine does with styles" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parsing-guiformspecmenucpp2802-2941">
+<span class="md-ellipsis">
+      
+        Parsing (guiFormSpecMenu.cpp:2802-2941)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#states">
+<span class="md-ellipsis">
+      
+        States
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lookup-order">
+<span class="md-ellipsis">
+      
+        Lookup order
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#types-and-parents">
+<span class="md-ellipsis">
+      
+        Types and parents
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#properties">
+<span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#style-versus-style_type">
+<span class="md-ellipsis">
+      
+        style versus style_type
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#verified-examples">
+<span class="md-ellipsis">
+      
+        Verified examples
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#previously-undocumented-behaviour-summary">
+<span class="md-ellipsis">
+      
+        Previously undocumented behaviour (summary)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#potential-bugs">
+<span class="md-ellipsis">
+      
+        Potential bugs
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Other Features
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Other Features
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../experimental/">
+<span class="md-ellipsis">
+    
+  
+    Experimental
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../advanced/">
+<span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../popovers/">
+<span class="md-ellipsis">
+    
+  
+    Popovers
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Limitations
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Limitations
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../not-supported/">
+<span class="md-ellipsis">
+    
+  
+    Unsupported Features
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security/">
+<span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Development Tools
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Tools
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://content.luanti.org/packages/luk3yx/flow_inspector/">
+<span class="md-ellipsis">
+    
+  
+    Flow Inspector
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://luk3yx.gitlab.io/minetest-flow-playground/">
+<span class="md-ellipsis">
+    
+  
+    Flow Playground / Tutorial
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://content.luanti.org/packages/luk3yx/snippets/">
+<span class="md-ellipsis">
+    
+  
+    Snippets
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#terms">
+<span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#from-flowmake_gui-to-a-formspec">
+<span class="md-ellipsis">
+      
+        From flow.make_gui() to a formspec
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-style-table">
+<span class="md-ellipsis">
+      
+        The style table
+      
+    </span>
+</a>
+<nav aria-label="The style table" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-each-part-becomes">
+<span class="md-ellipsis">
+      
+        What each part becomes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sel">
+<span class="md-ellipsis">
+      
+        sel
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#named-and-unnamed-elements">
+<span class="md-ellipsis">
+      
+        Named and Unnamed Elements
+      
+    </span>
+</a>
+<nav aria-label="Named and Unnamed Elements" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elements-that-ignore-names">
+<span class="md-ellipsis">
+      
+        Elements that ignore names
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-label-hack">
+<span class="md-ellipsis">
+      
+        The label hack
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-flow-does-and-what-the-engine-does">
+<span class="md-ellipsis">
+      
+        What Flow does and what the engine does
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#values">
+<span class="md-ellipsis">
+      
+        Values
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-the-engine-does-with-styles">
+<span class="md-ellipsis">
+      
+        What the engine does with styles
+      
+    </span>
+</a>
+<nav aria-label="What the engine does with styles" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parsing-guiformspecmenucpp2802-2941">
+<span class="md-ellipsis">
+      
+        Parsing (guiFormSpecMenu.cpp:2802-2941)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#states">
+<span class="md-ellipsis">
+      
+        States
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lookup-order">
+<span class="md-ellipsis">
+      
+        Lookup order
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#types-and-parents">
+<span class="md-ellipsis">
+      
+        Types and parents
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#properties">
+<span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#style-versus-style_type">
+<span class="md-ellipsis">
+      
+        style versus style_type
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#verified-examples">
+<span class="md-ellipsis">
+      
+        Verified examples
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#previously-undocumented-behaviour-summary">
+<span class="md-ellipsis">
+      
+        Previously undocumented behaviour (summary)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#potential-bugs">
+<span class="md-ellipsis">
+      
+        Potential bugs
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="styling-reference">Styling Reference</h1>
+<p>This page explains how flow's styling works internally, from <code>flow.make_gui()</code> to the text that Luanti receives. <a href="../styling/">Styling</a> covers everyday use and is enough for most forms. Read this page when a style does not do what you expect.</p>
+<p>Line numbers refer to the flow files in this repository. Engine references name files in the Luanti source (<code>src/gui/...</code> and <code>doc/lua_api.md</code>) at commit <code>27be994</code>.</p>
+<h2 id="terms">Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Style element</td>
+<td>A <code>style[...]</code> or <code>style_type[...]</code> item of a formspec. Luanti applies it to elements that come <strong>after</strong> it.</td>
+</tr>
+<tr>
+<td>Selector</td>
+<td>One entry in the first part of a style element, such as <code>btn1</code>, <code>button</code> or <code>button:hovered</code>.</td>
+</tr>
+<tr>
+<td>Base selector</td>
+<td>The part of a selector before the colon: an element <strong>name</strong> (<code>style[]</code>) or <strong>type</strong> (<code>style_type[]</code>).</td>
+</tr>
+<tr>
+<td>State</td>
+<td>The part after the colon, such as <code>hovered</code>. Several states are joined with <code>+</code>.</td>
+</tr>
+<tr>
+<td>Property</td>
+<td>A <code>name=value</code> pair, such as <code>bgcolor=red</code>.</td>
+</tr>
+<tr>
+<td>Substyle</td>
+<td>An array entry of an inline <code>style</code> table. It has a <code>sel</code> and its own properties.</td>
+</tr>
+<tr>
+<td>Named element</td>
+<td>For styling purposes, an element that flow styles with <code>style[name]</code>. See <a href="#named-and-unnamed-elements">Named and Unnamed Elements</a>.</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>The Luanti client, which does the actual styling.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="from-flowmake_gui-to-a-formspec">From <code>flow.make_gui()</code> to a formspec</h2>
+<ol>
+<li><code>flow.make_gui(build_func)</code> (<code>init.lua:470</code>) returns a form object holding <code>_build</code>. Nothing is built yet.</li>
+<li><code>form:show()</code>, <code>set_as_inventory_for()</code>, <code>show_hud()</code> and <code>render_to_formspec_string()</code> call <code>Form:_render()</code> (<code>init.lua:249</code>), which calls the build function (<code>init.lua:267</code>).</li>
+<li>The build function returns a tree of plain tables. <code>gui.Button{...}</code> only adds <code>type = "button"</code> to the table you give it (<code>widgets.lua:6-22</code>; <code>gui.StyleType</code> becomes <code>"style_type"</code>). A <code>style</code> field is therefore an ordinary field of the element table.</li>
+<li><code>render_ast()</code> (<code>init.lua:23</code>) computes sizes (<code>layout.lua</code>) and expands boxes (<code>expand.lua</code>). <code>hbox</code>, <code>vbox</code> and friends become plain <code>container</code>s.</li>
+<li><code>parse_callbacks()</code> (<code>input.lua:137</code>) removes <code>on_event</code> and gives automatic names to elements that have <code>on_event</code> but no <code>name</code> (<code>input.lua:249-256</code>).</li>
+<li><code>insert_shorthand_elements()</code> (<code>init.lua:184</code>) turns <code>node.style</code> into <code>style</code>/<code>style_type</code> elements placed directly before the element. It runs after step 5 on purpose, so automatic names are visible (<code>init.lua:286-288</code>). It also creates the tooltip and field helper elements.</li>
+<li><code>formspec_ast.ast_to_formspec()</code> (<code>init.lua:318</code>, <code>init.lua:400</code>) writes the text. Properties and selectors are turned into strings and escaped there.</li>
+<li>The engine parses the formspec, remembers every style element it sees, and looks up the style of each element as it parses it.</li>
+</ol>
+<p><code>node.style</code> is only ever <strong>created</strong> by your code (and by one hack in <code>expand.lua</code>, see <a href="#the-label-hack">The label hack</a>). It is <strong>read</strong> in three places: <code>insert_shorthand_elements</code> (<code>init.lua:189-202</code>), the layout code (<code>layout.lua:89</code>, <code>112-114</code>, <code>148-157</code>, <code>169</code>, <code>187</code>) and <code>expand.lua:48</code>. It is <strong>cleared</strong> only by the label hack (<code>expand.lua:66</code>).</p>
+<h2 id="the-style-table">The style table</h2>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-0-1"><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w">                         </span><span class="c1">-- property</span>
+</span><span id="__span-0-3"><span class="w">    </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span><span class="w">                     </span><span class="c1">-- property</span>
+</span><span id="__span-0-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">-- substyle 1</span>
+</span><span id="__span-0-5"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$pressed, $focused"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"yellow"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">-- substyle 2</span>
+</span><span id="__span-0-6"><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><strong>String keys</strong> (except <code>sel</code>) are ordinary properties (<code>extract_props</code>, <code>init.lua:173-179</code>).</li>
+<li><strong>Array entries</strong> (read with <code>ipairs</code>, <code>init.lua:199</code>) are substyles. Each needs a <code>sel</code> string. A substyle without <code>sel</code> crashes flow, see <a href="#potential-bugs">Potential bugs</a>.</li>
+<li>Ordinary properties and substyles can be in the same table. Inside a substyle only string keys other than <code>sel</code> are properties.</li>
+<li><code>sel</code> in the top-level table is stripped only when the table also has array entries (<code>init.lua:191-196</code>). Without array entries it is passed on as a property named <code>sel</code> (<code>style = {sel = "$hovered"}</code> emits <code>sel=$hovered</code>, which the engine ignores).</li>
+<li>The style table is never modified, so one table can be shared by many elements (<code>init.lua:192-194</code>).</li>
+<li>Property names are passed through unchanged. The engine lowercases them, so <code>BGCOLOR</code> works.</li>
+<li>An empty property set emits nothing (<code>init.lua:127-130</code>). <code>style = {}</code> and a table with only substyles emit no element for the main part.</li>
+</ul>
+<h3 id="what-each-part-becomes">What each part becomes</h3>
+<p>For one element, in this order and all placed before it:</p>
+<ol>
+<li>one element for the main properties (if any),</li>
+<li>one element for each substyle, in array order.</li>
+</ol>
+<p>Nothing cascades: a substyle does not inherit from the main properties inside Flow. The engine merges them, see <a href="#lookup-order">Lookup order</a>.</p>
+<p>Verified: an unnamed button with properties and three substyles.</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-1-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span>
+</span><span id="__span-1-3"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered, $pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"blue"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-5"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered+pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-6"><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1">style_type[button;bgcolor=red]
+</span><span id="__span-2-2">style_type[button:hovered;bgcolor=green]
+</span><span id="__span-2-3">style_type[button:hovered,button:pressed;bgcolor=blue]
+</span><span id="__span-2-4">style_type[button:hovered+pressed;bgcolor=white]
+</span><span id="__span-2-5">button[0.3,0.3;1.6,0.8;;B]
+</span><span id="__span-2-6">style_type[button:hovered+pressed;bgcolor=]
+</span><span id="__span-2-7">style_type[button:hovered,button:pressed;bgcolor=]
+</span><span id="__span-2-8">style_type[button:hovered;bgcolor=]
+</span><span id="__span-2-9">style_type[button;bgcolor=]
+</span></code></pre></div>
+<p>The same with <code>name = "b1"</code> gives <code>style[b1;...]</code>, <code>style[b1:hovered;...]</code> and <code>style[b1:hovered,b1:pressed;...]</code>, with no resets.</p>
+<h2 id="sel"><code>sel</code></h2>
+<p><code>sel</code> is a Flow feature, only valid inside a substyle. The engine never sees it.</p>
+<p>Processing (<code>init.lua:136-143</code>, <code>init.lua:200</code>):</p>
+<ol>
+<li><code>substyle.sel:split(",")</code>. Luanti's <code>split</code> drops empty items, so <code>"$hovered,,$pressed,"</code> has two items.</li>
+<li>Each item is matched with <code>^%s*$(.-)%s*$</code>. The <code>$</code> is a <strong>literal dollar sign and is required</strong>. Whitespace around the whole item is removed. What follows the <code>$</code> (also trimmed at the end) is the suffix.</li>
+<li>Valid item: <code>&lt;base selector&gt;:&lt;suffix&gt;</code>. Invalid item (no <code>$</code> at the start): skipped, and flow logs <code>[flow] Invalid style selector: &lt;item&gt;</code> as a warning.</li>
+</ol>
+<p>Flow does <strong>not</strong> check the suffix. It is copied as written, so the engine decides if it is valid.</p>
+<table>
+<thead>
+<tr>
+<th><code>sel</code></th>
+<th>Selector for an unnamed button</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"$hovered"</code></td>
+<td><code>button:hovered</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"   $hovered   "</code></td>
+<td><code>button:hovered</code></td>
+<td>Outer whitespace trimmed</td>
+</tr>
+<tr>
+<td><code>"$hovered, $pressed"</code></td>
+<td><code>button:hovered,button:pressed</code></td>
+<td>Either state</td>
+</tr>
+<tr>
+<td><code>"$hovered+pressed"</code></td>
+<td><code>button:hovered+pressed</code></td>
+<td>Both states</td>
+</tr>
+<tr>
+<td><code>"$hovered + pressed"</code></td>
+<td><code>button:hovered + pressed</code></td>
+<td><strong>Invalid in the engine</strong>, see <a href="#states">States</a></td>
+</tr>
+<tr>
+<td><code>"$ hovered"</code></td>
+<td><code>button: hovered</code></td>
+<td>Invalid in the engine</td>
+</tr>
+<tr>
+<td><code>"$"</code></td>
+<td><code>button:</code></td>
+<td>Engine logs an error and skips it</td>
+</tr>
+<tr>
+<td><code>"hovered"</code></td>
+<td>none</td>
+<td>Skipped with a warning</td>
+</tr>
+<tr>
+<td><code>""</code></td>
+<td>none</td>
+<td>Empty selector list, see <a href="#potential-bugs">Potential bugs</a></td>
+</tr>
+</tbody>
+</table>
+<p>There is no way to select anything other than the element itself: <code>$</code> is not a wildcard or a variable, only "the base selector of this element".</p>
+<h2 id="named-and-unnamed-elements">Named and Unnamed Elements</h2>
+<p>Luanti has two kinds of style element: <code>style[name;...]</code> matches the <code>name</code> of an element, and <code>style_type[type;...]</code> matches its type. Flow picks between them in <code>insert_shorthand_elements</code> (<code>init.lua:132-133</code>):</p>
+<ul>
+<li><strong>Named</strong> (<code>node.name</code> is set and is not <code>"_#"</code>): <code>style[&lt;name&gt;...]</code>, applied to that element only. Nothing is reset.</li>
+<li><strong>Unnamed</strong> (no <code>name</code>, or <code>name == "_#"</code>): <code>style_type[&lt;type&gt;...]</code>, which would affect every later element of that type, so flow adds a second <code>style_type</code> with the same selectors and every property set to <code>""</code> directly <strong>after</strong> the element (<code>init.lua:154-168</code>). Resets are written in reverse order of the styles.</li>
+</ul>
+<p>The reset uses the engine's rule that an empty value resets a property (<code>StyleSpec.h:388-400</code>). It also undoes the same properties set earlier by your own <code>gui.StyleType</code> for every later element of that type. This is the "styling an unnamed element can undo other styles" warning in <a href="../styling/#inline-syntax">Styling</a>.</p>
+<p>Facts that follow from the code:</p>
+<ul>
+<li><strong>An unnamed element with <code>on_event</code> counts as named.</strong> <code>parse_callbacks</code> gives it a name like <code>_#0</code> before styles are written, so it gets <code>style[_#0;...]</code> and no reset (<code>input.lua:251-255</code>, verified).</li>
+<li><strong><code>"_#"</code> is not an automatic name.</strong> The literal name <code>_#</code> is used only by the <a href="#the-label-hack">label hack</a> (<code>expand.lua:46</code>, <code>60</code>). Automatic names are <code>_#0</code>, <code>_#1</code>, ... (hexadecimal).</li>
+<li><strong>Some elements cannot be styled by name</strong> (engine). See <a href="#elements-that-ignore-names">Elements that ignore names</a>. For these, leave <code>name</code> off if you want an inline style to work, because a named inline style is written as <code>style[name;...]</code>.</li>
+<li><strong>Embedded forms</strong> (<code>form:embed{name = "x"}</code>) prefix names with <code>_#x#</code> (<code>embed.lua:74</code>). Flow prefixes the selectors of <code>style</code> elements (<code>gui.Style</code>, <code>embed.lua:36-40</code>) but not of <code>style_type</code> elements. Inline styles are made after embedding, so they use the already prefixed name. Verified: <code>gui.Style{selectors={"ib"}}</code> became <code>style[_#emb#ib,...]</code>, while <code>gui.StyleType{selectors={"button"}}</code> stayed <code>style_type[button;...]</code> and so also affects buttons after the embed.</li>
+<li>A style on a hidden element (<code>visible = false</code>) is removed with the element (verified).</li>
+<li>A style on a container, <code>gui.VBox</code>, <code>gui.HBox</code> or the root element emits <code>style_type[container;...]</code> (or <code>style[name;...]</code> if named). The engine never looks up styles for containers, so this does nothing and nothing is inherited by the children (verified output, engine from the source). Style each child.</li>
+</ul>
+<h3 id="elements-that-ignore-names">Elements that ignore names</h3>
+<p>The engine looks these up with an empty name (<code>guiFormSpecMenu.cpp</code>), so <code>style[some_name;...]</code> never matches them:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Lookup</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code>, <code>vertlabel</code></td>
+<td>name <code>""</code></td>
+<td><code>:1976</code>, <code>:2076</code></td>
+</tr>
+<tr>
+<td><code>box</code></td>
+<td>name <code>""</code></td>
+<td><code>:2451</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>name <code>""</code></td>
+<td><code>:532</code></td>
+</tr>
+<tr>
+<td><code>item_image</code></td>
+<td>name <code>""</code></td>
+<td><code>:1009</code></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>the <strong>texture name</strong></td>
+<td><code>:808-830</code>, <code>:895</code></td>
+</tr>
+</tbody>
+</table>
+<p>Flow does not know this. An inline style on a <code>gui.Label</code> that has a <code>name</code> is written as <code>style[lbl;textcolor=red]</code> (verified output), which is never matched, and no reset follows. Leave the <code>name</code> off such elements, or use <code>gui.StyleType</code>. Elements that are looked up by their name: buttons (all kinds), <code>checkbox</code>, <code>scrollbar</code>, <code>animated_image</code>, <code>table</code>, <code>textlist</code>, <code>dropdown</code>, <code>field</code>, <code>pwdfield</code>, <code>textarea</code>, <code>tabheader</code>, <code>model</code>, and <code>hypertext</code> (which only reads <code>sound</code>).</p>
+<h3 id="the-label-hack">The label hack</h3>
+<p>A label that is stretched (<code>expand = true</code> in a box, or <code>align_h</code> of <code>"fill"</code> or <code>"center"</code>) cannot be a real label because labels have no width in Luanti. <code>expand.lua:4-69</code> replaces it with a container holding two <code>image_button</code>s named <code>_#</code>, and <strong>moves the label's <code>style</code> to the first button</strong> (<code>expand.lua:48</code>, <code>66</code>). Results (verified):</p>
+<ul>
+<li>The style is written as <code>style_type[image_button;...]</code> plus a reset, because the name is <code>_#</code>.</li>
+<li>A <code>gui.StyleType{selectors = {"label"}}</code> no longer affects that label. Selectors for <code>image_button</code> do.</li>
+<li><code>$hovered</code> and <code>$pressed</code> substyles work (buttons have states), unlike on real labels.</li>
+<li>Flow also writes <code>style[_#;bgimg=;bgimg_pressed=]</code> and <code>style[_#:hovered,_#:pressed;bgimg=]</code> first (<code>expand.lua:17-36</code>).</li>
+</ul>
+<p>Plain labels, and labels with <code>align_h = "start"</code> or <code>"end"</code>, stay real labels. Rule of thumb: if the label has a width that is not just its text, it is a button.</p>
+<h2 id="what-flow-does-and-what-the-engine-does">What Flow does and what the engine does</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Done by</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading the <code>style</code> table, substyles, <code>sel</code></td>
+<td>Flow</td>
+<td><code>init.lua:126-202</code></td>
+</tr>
+<tr>
+<td>Choosing <code>style</code> or <code>style_type</code>, resets</td>
+<td>Flow</td>
+<td><code>init.lua:132-168</code></td>
+</tr>
+<tr>
+<td>Auto names, label hack, embed prefixes</td>
+<td>Flow</td>
+<td><code>input.lua:249-256</code>, <code>expand.lua</code>, <code>embed.lua</code></td>
+</tr>
+<tr>
+<td>Using <code>font_size</code> (<code>*N</code>) and list <code>size</code>/<code>spacing</code> for layout</td>
+<td>Flow</td>
+<td><code>layout.lua:75-123</code></td>
+</tr>
+<tr>
+<td>Converting values to strings, escaping, joining</td>
+<td><code>formspec_ast</code></td>
+<td><code>core.lua</code> (<code>unparse_ellipsis</code>)</td>
+</tr>
+<tr>
+<td>Splitting selectors and states, checking states</td>
+<td>Engine</td>
+<td><code>guiFormSpecMenu.cpp:2802-2941</code></td>
+</tr>
+<tr>
+<td>Ignoring unknown properties</td>
+<td>Engine</td>
+<td><code>:2833-2842</code></td>
+</tr>
+<tr>
+<td>Merging styles, name versus type priority</td>
+<td>Engine</td>
+<td><code>:5519-5557</code></td>
+</tr>
+<tr>
+<td>Applying states and drawing</td>
+<td>Engine</td>
+<td><code>guiButton.cpp:655-669</code></td>
+</tr>
+</tbody>
+</table>
+<p>Flow does not know which properties or states exist. Everything not listed as "Flow" above is engine behaviour and can change with the Luanti version.</p>
+<h2 id="values">Values</h2>
+<p>Properties are turned into text by <code>formspec_ast</code> (<code>core.lua</code>, <code>unparse_ellipsis</code>): every value goes through <code>tostring()</code> and is joined as <code>key=value</code>.</p>
+<ul>
+<li>Numbers and booleans work (<code>border = false</code> gives <code>border=false</code>, <code>alpha = 0.5</code> gives <code>alpha=0.5</code>).</li>
+<li>Tables are not supported (they would become something like <code>table: 0x...</code>).</li>
+<li><code>""</code> gives <code>prop=</code>, which <strong>resets</strong> the property in the engine (<code>lua_api.md</code>, "Styling Formspecs").</li>
+<li>Special characters are escaped: <code>font = "mono,bold"</code> gives <code>font=mono\,bold</code>, and <code>;</code>, <code>[</code> and <code>]</code> are escaped too. The engine unescapes and trims the value (<code>guiFormSpecMenu.cpp:2830-2831</code>).</li>
+<li><code>pairs()</code> is used, so properties come out in an arbitrary order. This does not matter, since all properties of one element are applied together.</li>
+</ul>
+<p>Layout exceptions (Flow reads the value too, <code>layout.lua</code>):</p>
+<ul>
+<li><code>font_size</code> changes the size of labels, buttons and field default text only as a <strong>string starting with <code>*</code></strong> (<code>parse_font_size</code>, <code>layout.lua:75-80</code>). <code>"+2"</code>, <code>"16"</code> and numbers change the drawn text but not the size Flow reserves. Field and checkbox labels ignore it (<code>layout.lua:180</code>, <code>207</code>). Labels with a fixed <code>h</code> ignore it with a warning (<code>layout.lua:148-158</code>).</li>
+<li>List <code>size</code> and <code>spacing</code> count only as <code>"N,N"</code> with whole non-negative numbers (<code>layout.lua:99-106</code>). The engine accepts more (a single number, decimals), so then Flow's idea of the size differs from what is drawn.</li>
+<li>Only top-level properties are read. A substyle never changes the layout.</li>
+</ul>
+<h2 id="what-the-engine-does-with-styles">What the engine does with styles</h2>
+<h3 id="parsing-guiformspecmenucpp2802-2941">Parsing (<code>guiFormSpecMenu.cpp:2802-2941</code>)</h3>
+<ul>
+<li>The element is split at <code>;</code>. The first part holds the selectors, the rest hold properties.</li>
+<li>Properties without <code>=</code> are skipped (error logged). Property names are lowercased. Unknown names are ignored silently (the "warn once" check at <code>:2835</code> is inverted, so it never warns).</li>
+<li>The selector list is split at <code>,</code> and <strong>empty items are kept</strong>. Each selector is trimmed, then split at the <strong>first</strong> <code>:</code>. The state part is split at <code>+</code> and each state is looked up <strong>without trimming</strong>.</li>
+<li>An empty state logs an error. An unknown state is skipped (logged only at info level). In both cases that selector is dropped, other selectors in the list still apply.</li>
+<li>The old <code>bgcolor_hovered</code>, <code>bgimg_hovered</code>, <code>fgimg_hovered</code>, <code>*_pressed</code> properties are converted into hovered and pressed states.</li>
+</ul>
+<h3 id="states">States</h3>
+<p>Valid states are <code>default</code>, <code>focused</code>, <code>hovered</code> and <code>pressed</code> (<code>StyleSpec.h:147-160</code>). Anything else, including <code>disabled</code>, is invalid and skipped.</p>
+<p>Only the button family reads states: <code>button</code>, <code>button_exit</code>, <code>button_url</code>, <code>button_url_exit</code>, <code>image_button</code>, <code>image_button_exit</code> and <code>item_image_button</code> (<code>guiButton.cpp:655-669</code>; the model, hypertip and every other element take only the default state). A <code>$hovered</code> substyle on a label, field or checkbox is accepted and then never used.</p>
+<p>Quirk (from the source, not observed): <code>getStyleFromStatePropagation</code> (<code>StyleSpec.h:178-190</code>) applies every stored style whose state mask shares a bit with the current state, so a <code>focused+hovered</code> style may also apply to a button that is hovered and pressed but not focused. Avoid depending on combined states other than <code>hovered+pressed</code>.</p>
+<h3 id="lookup-order">Lookup order</h3>
+<p>When the engine creates an element, it merges the styles it has seen so far, later entries overriding earlier ones (<code>:5519-5557</code>):</p>
+<ol>
+<li><code>style_type[*]</code></li>
+<li><code>style[*]</code></li>
+<li><code>style_type[&lt;parent type&gt;]</code></li>
+<li><code>style_type[&lt;type&gt;]</code></li>
+<li><code>style[&lt;name&gt;]</code></li>
+</ol>
+<p>So a name always beats a type, there is no "more specific wins" rule beyond that, and only style elements <strong>before</strong> the element count. Inside one level, later style elements override earlier ones.</p>
+<h3 id="types-and-parents">Types and parents</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Parent</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button_exit</code>, <code>button_url</code>, <code>button_url_exit</code></td>
+<td><code>button</code></td>
+<td><code>:1084</code></td>
+</tr>
+<tr>
+<td><code>item_image_button</code></td>
+<td><code>image_button</code> (not <code>button</code>)</td>
+<td><code>:2403</code></td>
+</tr>
+<tr>
+<td><code>image_button</code>, <code>image_button_exit</code></td>
+<td>none</td>
+<td><code>:2207</code></td>
+</tr>
+<tr>
+<td><code>animated_image</code></td>
+<td><code>image</code></td>
+<td><code>:961</code></td>
+</tr>
+<tr>
+<td><code>pwdfield</code></td>
+<td><code>field</code></td>
+<td><code>:1527</code></td>
+</tr>
+<tr>
+<td><code>vertlabel</code></td>
+<td><code>label</code></td>
+<td><code>:2076</code></td>
+</tr>
+<tr>
+<td><code>textarea</code></td>
+<td>none</td>
+<td><code>:1567</code></td>
+</tr>
+</tbody>
+</table>
+<p>The type keys are the raw element types. <code>style_type[button_url]</code> and <code>style_type[image_button_exit]</code> work even though <code>lua_api.md</code> does not list them. The flow type of <code>gui.ButtonUrlExit</code> is <code>button_url_exit</code>.</p>
+<h2 id="properties">Properties</h2>
+<p>Flow passes every property through, so any property the engine knows can be used. The engine's list is <code>StyleSpec::GetPropertyByName</code> (<code>StyleSpec.h:70-130</code>) and the documented per-element list is in <code>lua_api.md</code> ("Valid Properties", line 3900). Which element reads what (from the <code>getDefaultStyleForElement</code>/<code>getStyleForElement</code> call sites in <code>guiFormSpecMenu.cpp</code> and the element classes):</p>
+<table>
+<thead>
+<tr>
+<th>Element type</th>
+<th>Properties read</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code> family</td>
+<td><code>alpha</code>, <code>bgcolor</code>, <code>bgimg</code>, <code>bgimg_middle</code>, <code>border</code>, <code>content_offset</code>, <code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>padding</code>, <code>sound</code>, <code>textcolor</code>, plus states</td>
+<td><code>image_button</code> types also <code>fgimg</code>, <code>fgimg_middle</code></td>
+</tr>
+<tr>
+<td><code>field</code>, <code>pwdfield</code>, <code>textarea</code></td>
+<td><code>border</code>, <code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>textcolor</code>, <code>halign</code>, <code>valign</code>, <code>editable</code></td>
+<td><code>valign</code> does not work for <code>field</code>, see <code>lua_api.md:3968-3973</code></td>
+</tr>
+<tr>
+<td><code>label</code>, <code>vertlabel</code></td>
+<td><code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>textcolor</code></td>
+<td><code>halign</code>/<code>valign</code> only for area labels, which flow cannot make</td>
+</tr>
+<tr>
+<td><code>checkbox</code>, <code>dropdown</code></td>
+<td><code>noclip</code>, <code>sound</code>, <code>editable</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tabheader</code></td>
+<td><code>noclip</code> (default <strong>true</strong>), <code>sound</code>, <code>textcolor</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>table</code>, <code>textlist</code></td>
+<td><code>font</code>, <code>font_size</code>, <code>noclip</code></td>
+<td>Not <code>textcolor</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>noclip</code>, <code>size</code>, <code>spacing</code></td>
+<td><code>size</code> or <code>spacing</code> of 0 or less means the default</td>
+</tr>
+<tr>
+<td><code>box</code></td>
+<td><code>colors</code>, <code>bordercolors</code>, <code>borderwidths</code>, <code>noclip</code></td>
+<td>Only when the box has no <code>color</code>. All default to transparent and 0</td>
+</tr>
+<tr>
+<td><code>image</code>, <code>animated_image</code>, <code>item_image</code>, <code>scrollbar</code></td>
+<td><code>noclip</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>bgcolor</code>, <code>noclip</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hypertext</code></td>
+<td><code>sound</code> only</td>
+<td><code>bgcolor</code>, <code>border</code>, <code>bgimg</code> and <code>bgimg_middle</code> belong to <code>hypertip</code>, which flow cannot make. Styling <code>gui.Hypertext</code> with them does nothing</td>
+</tr>
+<tr>
+<td><code>container</code>, <code>hbox</code>, <code>vbox</code>, ...</td>
+<td>nothing</td>
+<td>Never looked up</td>
+</tr>
+</tbody>
+</table>
+<p><code>noclip</code> defaults to false for everything except <code>tabheader</code> (true), and for <code>image</code> and <code>box</code> in formspec versions below 3 (flow writes version 7).</p>
+<p>Value formats (from <code>StyleSpec.h</code> and <code>lua_api.md</code>): colors are ColorStrings; vectors (<code>size</code>, <code>spacing</code>, <code>content_offset</code>) are <code>"x,y"</code>; rectangles (<code>padding</code>, <code>bgimg_middle</code>, <code>fgimg_middle</code>) are <code>"x"</code>, <code>"x,y"</code> or <code>"x,y,x2,y2"</code>; <code>colors</code>, <code>bordercolors</code> and <code>borderwidths</code> take one, two or four comma separated values; booleans are <code>true</code>/<code>false</code>; <code>font</code> is a comma separated list such as <code>mono,bold</code>; <code>font_size</code> is <code>N</code>, <code>+N</code>, <code>-N</code> or <code>*N</code>.</p>
+<h2 id="style-versus-style_type"><code>style</code> versus <code>style_type</code></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Inline <code>style</code> field</th>
+<th><code>gui.Style</code></th>
+<th><code>gui.StyleType</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written as</td>
+<td><code>style[]</code> or <code>style_type[]</code> (see above)</td>
+<td><code>style[]</code></td>
+<td><code>style_type[]</code></td>
+</tr>
+<tr>
+<td>Matches</td>
+<td>That one element</td>
+<td>Elements with a given name</td>
+<td>Every element of a type</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>Flow puts it before the element</td>
+<td>Yours</td>
+<td>Yours</td>
+</tr>
+<tr>
+<td>Resets</td>
+<td>Added for unnamed elements</td>
+<td>Never</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>Substyles and <code>$</code></td>
+<td>Yes</td>
+<td>No, write the full selector</td>
+<td>No, write the full selector</td>
+</tr>
+<tr>
+<td>Affects Flow layout</td>
+<td>Yes (<code>font_size</code>, list <code>size</code>/<code>spacing</code>)</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Embedded forms</td>
+<td>Already prefixed</td>
+<td>Prefixed</td>
+<td>Not prefixed</td>
+</tr>
+</tbody>
+</table>
+<p><code>gui.Style</code>/<code>gui.StyleType</code> are plain <code>formspec_ast</code> elements. Their <code>selectors</code> are copied unchanged (verified: <code>{"a", "b:hovered"}</code> gives <code>style[a,b:hovered;...]</code>, <code>"*"</code> and <code>"c:hovered+pressed"</code> are passed on). Both are invisible for layout (<code>layout.lua:251-261</code>). A legacy <code>name</code> field instead of <code>selectors</code> is also accepted by <code>formspec_ast</code>. An empty <code>selectors</code> list writes <code>style[;...]</code>, and an empty <code>props</code> writes <code>style[x]</code> (both verified output).</p>
+<h2 id="verified-examples">Verified examples</h2>
+<p>Output is trimmed to the style lines. Property order may differ.</p>
+<p><strong>Several properties, unnamed (label, text area, field).</strong></p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-3-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hi"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="nv">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mono,bold"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1">style_type[label;font=mono\,bold;textcolor=red]
+</span><span id="__span-4-2">label[0.3,0.5;Hi]
+</span><span id="__span-4-3">style_type[label;textcolor=;font=]
+</span></code></pre></div>
+<p><strong>Named text area, several properties.</strong></p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-5-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Textarea</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ta"</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-5-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"yellow"</span><span class="p">,</span><span class="w"> </span><span class="nv">halign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"center"</span><span class="p">,</span><span class="w"> </span><span class="nv">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1">style[ta;halign=center;border=false;textcolor=yellow]
+</span><span id="__span-6-2">textarea[0.3,0.3;3,1;ta;;]
+</span></code></pre></div>
+<p><strong>Checkbox.</strong> <code>gui.Checkbox{name = "cb", label = "Check", style = {sound = "click"}}</code> gives <code>style[cb;sound=click]</code>. Without a name it gives <code>style_type[checkbox;sound=click]</code>, the checkbox, then <code>style_type[checkbox;sound=]</code>.</p>
+<p><strong>Image button with a substyle.</strong> States work because it is a button.</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-7-1"><span class="nv">gui</span><span class="p">.</span><span class="py">ImageButton</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ib"</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span>
+</span><span id="__span-7-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">bgimg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"b.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">fgimg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"c.png"</span><span class="p">,</span>
+</span><span id="__span-7-3"><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">fgimg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"d.png"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1">style[ib;bgimg=b.png;fgimg=c.png]
+</span><span id="__span-8-2">style[ib:hovered;fgimg=d.png]
+</span><span id="__span-8-3">image_button[0.3,0.3;1,1;a.png;ib;]
+</span></code></pre></div>
+<p><strong>Properties plus several substyles, several selectors.</strong></p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-9-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"m"</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#333"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span>
+</span><span id="__span-9-3"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#555"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-9-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$pressed, $focused"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#111"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"yellow"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-9-5"><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1">style[m;textcolor=white;bgcolor=#333]
+</span><span id="__span-10-2">style[m:hovered;bgcolor=#555]
+</span><span id="__span-10-3">style[m:pressed,m:focused;textcolor=yellow;bgcolor=#111]
+</span><span id="__span-10-4">button[0.3,0.3;1.6,0.8;m;M]
+</span></code></pre></div>
+<p><strong>Unnamed with <code>on_event</code> is named.</strong></p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-11-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="nv">on_event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="kr">end</span><span class="p">,</span>
+</span><span id="__span-11-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1">style[_#0;bgcolor=red]
+</span><span id="__span-12-2">style[_#0:hovered;bgcolor=green]
+</span><span id="__span-12-3">button[0.3,0.3;1.6,0.8;_#0;A]
+</span></code></pre></div>
+<p><strong>Container (does nothing).</strong> <code>gui.VBox{style = {textcolor = "red"}, gui.Label{label = "inside"}}</code> gives <code>style_type[container;textcolor=red]</code> before <code>container[0.3,0.3]</code> and <code>style_type[container;textcolor=]</code> after <code>container_end[]</code>. The label is not red.</p>
+<p><strong>Label hack.</strong></p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-13-1"><span class="nv">gui</span><span class="p">.</span><span class="py">HBox</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">gui</span><span class="p">.</span><span class="py">Label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hacked"</span><span class="p">,</span><span class="w"> </span><span class="nv">expand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-13-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"blue"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1">container[0,0]
+</span><span id="__span-14-2">style[_#;bgimg=;bgimg_pressed=]
+</span><span id="__span-14-3">style[_#:hovered,_#:pressed;bgimg=]
+</span><span id="__span-14-4">style_type[image_button;textcolor=red]
+</span><span id="__span-14-5">style_type[image_button:hovered;textcolor=blue]
+</span><span id="__span-14-6">image_button[0,0;1.26,0.4;blank.png;_#;hacked;;false]
+</span><span id="__span-14-7">style_type[image_button:hovered;textcolor=]
+</span><span id="__span-14-8">style_type[image_button;textcolor=]
+</span><span id="__span-14-9">image_button[0,0;1.26,0.4;blank.png;_#;;;false]
+</span><span id="__span-14-10">container_end[]
+</span></code></pre></div>
+<p><strong>Images, boxes and lists (verified).</strong></p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-15-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Image</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"img1"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">noclip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-15-2"><span class="nv">gui</span><span class="p">.</span><span class="py">Image</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">noclip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-15-3"><span class="nv">gui</span><span class="p">.</span><span class="py">Box</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="nv">borderwidths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-15-4"><span class="nv">gui</span><span class="p">.</span><span class="py">List</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">inventory_location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"current_player"</span><span class="p">,</span><span class="w"> </span><span class="nv">list_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main"</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-15-5"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2,2"</span><span class="p">,</span><span class="w"> </span><span class="nv">spacing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0,0"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1">style[img1;noclip=true]
+</span><span id="__span-16-2">image[...;a.png]
+</span><span id="__span-16-3">style_type[image;noclip=true]
+</span><span id="__span-16-4">image[...;a.png]
+</span><span id="__span-16-5">style_type[image;noclip=]
+</span><span id="__span-16-6">style_type[box;colors=red;borderwidths=2]
+</span><span id="__span-16-7">box[...;]
+</span><span id="__span-16-8">style_type[box;colors=;borderwidths=]
+</span><span id="__span-16-9">style_type[list;size=2\,2;spacing=0\,0]
+</span><span id="__span-16-10">list[current_player;main;...;2,1]
+</span><span id="__span-16-11">style_type[list;size=;spacing=]
+</span></code></pre></div>
+<p>The first image is styled by the name <code>img1</code>, but the engine matches images by texture name, so only the second image gets <code>noclip</code>. Flow's layout reads the list's <code>size</code> and <code>spacing</code> here (<code>layout.lua:108-123</code>).</p>
+<p><strong>Hidden elements.</strong> <code>gui.Button{visible = false, style = {...}}</code> writes nothing, not even its style elements.</p>
+<h2 id="previously-undocumented-behaviour-summary">Previously undocumented behaviour (summary)</h2>
+<ul>
+<li>Unnamed elements with <code>on_event</code> are styled by their automatic name and are not reset.</li>
+<li>Labels, vertical labels, boxes, lists and item images cannot be styled by name, and images are matched by texture name.</li>
+<li>Stretched labels become <code>image_button</code>s and take their style with them.</li>
+<li>Containers and layout boxes ignore styles; nothing cascades to children.</li>
+<li>States other than <code>focused</code>, <code>hovered</code>, <code>pressed</code> (and <code>default</code>) do not exist, and only buttons use them.</li>
+<li>Whitespace is allowed around a whole <code>sel</code> item but not around <code>+</code> or after <code>$</code>.</li>
+<li>A top-level <code>sel</code> is ignored only when there are substyles.</li>
+<li><code>gui.Hypertext</code> only reads <code>sound</code>.</li>
+<li>Box <code>colors</code> and <code>bordercolors</code> default to transparent.</li>
+<li>Flow's reset also undoes your own earlier <code>gui.StyleType</code> values for later elements.</li>
+</ul>
+<h2 id="potential-bugs">Potential bugs</h2>
+<p>These were found while writing this page and are <strong>not fixed</strong>.</p>
+<ol>
+<li><strong>A substyle without <code>sel</code> crashes.</strong> <code>style = {{bgcolor = "green"}}</code> raises <code>init.lua:200: attempt to index field 'sel' (a nil value)</code>.</li>
+<li><strong>One invalid selector can drop valid ones.</strong> In <code>sel = "hovered, $pressed"</code> the first item is invalid, so <code>selectors[1]</code> stays nil while <code>selectors[2]</code> is set (<code>init.lua:136-142</code>). <code>formspec_ast</code> walks the list with <code>ipairs</code>, so it writes <code>style_type[;bgcolor=...]</code> and the valid <code>$pressed</code> is lost. Using <code>selectors[#selectors + 1]</code> would avoid the hole.</li>
+<li><strong>A named element whose selectors are all invalid writes <code>style[;props]</code>.</strong> Verified output. From the engine source, an empty name is what unnamed buttons, labels, lists, boxes and item images are looked up with (<code>getStyleForElement(..., "")</code>), so that style would apply to all later elements of that kind and is never reset. Not observed in a client.</li>
+<li><strong>Design note:</strong> the reset after an unnamed element also undoes earlier <code>gui.StyleType</code> values, including state selectors.</li>
+<li><strong>Documentation tooling:</strong> <code>generate_docs.py</code> writes <code>docs/elements.md</code>, but this repository has <code>docs/functional-elements.md</code>.</li>
+</ol>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: Styling" class="md-footer__link md-footer__link--prev" href="../styling/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                Styling
+              </div>
+</div>
+</a>
+<a aria-label="Next: Experimental" class="md-footer__link md-footer__link--next" href="../experimental/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Experimental
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["header.autohide", "navigation.sections", "navigation.expand", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../js/print-site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
