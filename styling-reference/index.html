@@ -639,6 +639,15 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#game-prepend">
+<span class="md-ellipsis">
+      
+        Game prepend
+      
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -1025,6 +1034,15 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#game-prepend">
+<span class="md-ellipsis">
+      
+        Game prepend
+      
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </div>
@@ -1034,7 +1052,7 @@
 <article class="md-content__inner md-typeset">
 <h1 id="styling-reference">Styling Reference</h1>
 <p>This page explains how flow's styling works internally, from <code>flow.make_gui()</code> to the text that Luanti receives. <a href="../styling/">Styling</a> covers everyday use and is enough for most forms. Read this page when a style does not do what you expect.</p>
-<p>Line numbers refer to the flow files in this repository. Engine references name files in the Luanti source (<code>src/gui/...</code> and <code>doc/lua_api.md</code>) at commit <code>27be994</code>.</p>
+<p>Line numbers refer to the flow files in this repository. Engine references name files in the Luanti source (<code>src/gui/...</code> and <code>doc/lua_api.md</code>) at commit <code>27be994</code>. Statements marked <strong>client-verified</strong> were observed in a real client (the <code>luanti-sbz_ui-dev</code> 5.18.0 bundle, rendered with <code>no_prepend[]</code> so the game's theme prepend does not interfere; see <a href="#game-prepend">Game prepend</a>). Everything else about the engine is read from the source.</p>
 <h2 id="terms">Terms</h2>
 <table>
 <thead>
@@ -1102,7 +1120,7 @@
 <li><strong>String keys</strong> (except <code>sel</code>) are ordinary properties (<code>extract_props</code>, <code>init.lua:173-179</code>).</li>
 <li><strong>Array entries</strong> (read with <code>ipairs</code>, <code>init.lua:199</code>) are substyles. Each needs a <code>sel</code> string. A substyle without <code>sel</code> crashes flow, see <a href="#potential-bugs">Potential bugs</a>.</li>
 <li>Ordinary properties and substyles can be in the same table. Inside a substyle only string keys other than <code>sel</code> are properties.</li>
-<li><code>sel</code> in the top-level table is stripped only when the table also has array entries (<code>init.lua:191-196</code>). Without array entries it is passed on as a property named <code>sel</code> (<code>style = {sel = "$hovered"}</code> emits <code>sel=$hovered</code>, which the engine ignores).</li>
+<li><code>sel</code> in the top-level table is stripped only when the table also has array entries (<code>init.lua:191-196</code>). Without array entries it is passed on as a property named <code>sel</code> (<code>style = {sel = "$hovered"}</code> emits <code>sel=\$hovered</code>, because <code>$</code> is escaped, which the engine ignores).</li>
 <li>The style table is never modified, so one table can be shared by many elements (<code>init.lua:192-194</code>).</li>
 <li>Property names are passed through unchanged. The engine lowercases them, so <code>BGCOLOR</code> works.</li>
 <li>An empty property set emits nothing (<code>init.lua:127-130</code>). <code>style = {}</code> and a table with only substyles emit no element for the main part.</li>
@@ -1194,7 +1212,7 @@
 <tr>
 <td><code>""</code></td>
 <td>none</td>
-<td>Empty selector list, see <a href="#potential-bugs">Potential bugs</a></td>
+<td>Empty selector list: writes <code>style_type[;...]</code> (unnamed) or <code>style[;...]</code> (named), see <a href="#potential-bugs">Potential bugs</a></td>
 </tr>
 </tbody>
 </table>
@@ -1255,11 +1273,12 @@
 </table>
 <p>Flow does not know this. An inline style on a <code>gui.Label</code> that has a <code>name</code> is written as <code>style[lbl;textcolor=red]</code> (verified output), which is never matched, and no reset follows. Leave the <code>name</code> off such elements, or use <code>gui.StyleType</code>. Elements that are looked up by their name: buttons (all kinds), <code>checkbox</code>, <code>scrollbar</code>, <code>animated_image</code>, <code>table</code>, <code>textlist</code>, <code>dropdown</code>, <code>field</code>, <code>pwdfield</code>, <code>textarea</code>, <code>tabheader</code>, <code>model</code>, and <code>hypertext</code> (which only reads <code>sound</code>).</p>
 <h3 id="the-label-hack">The label hack</h3>
-<p>A label that is stretched (<code>expand = true</code> in a box, or <code>align_h</code> of <code>"fill"</code> or <code>"center"</code>) cannot be a real label because labels have no width in Luanti. <code>expand.lua:4-69</code> replaces it with a container holding two <code>image_button</code>s named <code>_#</code>, and <strong>moves the label's <code>style</code> to the first button</strong> (<code>expand.lua:48</code>, <code>66</code>). Results (verified):</p>
+<p>A label that is stretched (<code>expand = true</code> in an <code>hbox</code>, or <code>align_h</code> of <code>"fill"</code> or <code>"center"</code> in any box) cannot be a real label because labels have no width in Luanti. <code>expand.lua:4-69</code> replaces it with a container holding two <code>image_button</code>s named <code>_#</code>, and <strong>moves the label's <code>style</code> to the first button</strong> (<code>expand.lua:48</code>, <code>66</code>). <code>expand = true</code> in a <code>vbox</code> expands vertically and does not trigger the hack, and neither does <code>vertlabel</code>. Results (verified):</p>
 <ul>
 <li>The style is written as <code>style_type[image_button;...]</code> plus a reset, because the name is <code>_#</code>.</li>
+<li>The label's own <code>name</code> is lost (both buttons are named <code>_#</code>), so <code>gui.Style{selectors = {"mylabel"}}</code> cannot match it.</li>
 <li>A <code>gui.StyleType{selectors = {"label"}}</code> no longer affects that label. Selectors for <code>image_button</code> do.</li>
-<li><code>$hovered</code> and <code>$pressed</code> substyles work (buttons have states), unlike on real labels.</li>
+<li><code>$hovered</code> and <code>$pressed</code> substyles are written but <strong>do not show</strong> (client-verified): the second, label-less button (<code>expand.lua:56</code>, "Overlay button to prevent clicks") covers the first and receives the hover and press, so the styled button never leaves its default state. Only the main properties take effect (<code>textcolor</code>, <code>font_size</code>, ...). The hacked label is also drawn centered, like any button text.</li>
 <li>Flow also writes <code>style[_#;bgimg=;bgimg_pressed=]</code> and <code>style[_#:hovered,_#:pressed;bgimg=]</code> first (<code>expand.lua:17-36</code>).</li>
 </ul>
 <p>Plain labels, and labels with <code>align_h = "start"</code> or <code>"end"</code>, stay real labels. Rule of thumb: if the label has a width that is not just its text, it is a button.</p>
@@ -1327,13 +1346,13 @@
 <li>Numbers and booleans work (<code>border = false</code> gives <code>border=false</code>, <code>alpha = 0.5</code> gives <code>alpha=0.5</code>).</li>
 <li>Tables are not supported (they would become something like <code>table: 0x...</code>).</li>
 <li><code>""</code> gives <code>prop=</code>, which <strong>resets</strong> the property in the engine (<code>lua_api.md</code>, "Styling Formspecs").</li>
-<li>Special characters are escaped: <code>font = "mono,bold"</code> gives <code>font=mono\,bold</code>, and <code>;</code>, <code>[</code> and <code>]</code> are escaped too. The engine unescapes and trims the value (<code>guiFormSpecMenu.cpp:2830-2831</code>).</li>
+<li>Special characters are escaped: <code>font = "mono,bold"</code> gives <code>font=mono\,bold</code>, and <code>;</code>, <code>[</code>, <code>]</code>, <code>\</code> and <code>$</code> are escaped too (<code>core.formspec_escape</code>; <code>formspec_ast</code>'s fallback outside Luanti omits <code>$</code>). The engine unescapes and trims the value (<code>guiFormSpecMenu.cpp:2830-2831</code>).</li>
 <li><code>pairs()</code> is used, so properties come out in an arbitrary order. This does not matter, since all properties of one element are applied together.</li>
 </ul>
 <p>Layout exceptions (Flow reads the value too, <code>layout.lua</code>):</p>
 <ul>
 <li><code>font_size</code> changes the size of labels, buttons and field default text only as a <strong>string starting with <code>*</code></strong> (<code>parse_font_size</code>, <code>layout.lua:75-80</code>). <code>"+2"</code>, <code>"16"</code> and numbers change the drawn text but not the size Flow reserves. Field and checkbox labels ignore it (<code>layout.lua:180</code>, <code>207</code>). Labels with a fixed <code>h</code> ignore it with a warning (<code>layout.lua:148-158</code>).</li>
-<li>List <code>size</code> and <code>spacing</code> count only as <code>"N,N"</code> with whole non-negative numbers (<code>layout.lua:99-106</code>). The engine accepts more (a single number, decimals), so then Flow's idea of the size differs from what is drawn.</li>
+<li>List <code>size</code> and <code>spacing</code> count only as <code>"N,N"</code> with whole non-negative numbers (<code>layout.lua:99-106</code>). Spaces around the numbers are allowed (<code>" 2 , 2 "</code> counts). The engine accepts more (a single number, decimals), so then Flow's idea of the size differs from what is drawn.</li>
 <li>Only top-level properties are read. A substyle never changes the layout.</li>
 </ul>
 <h2 id="what-the-engine-does-with-styles">What the engine does with styles</h2>
@@ -1346,9 +1365,60 @@
 <li>The old <code>bgcolor_hovered</code>, <code>bgimg_hovered</code>, <code>fgimg_hovered</code>, <code>*_pressed</code> properties are converted into hovered and pressed states.</li>
 </ul>
 <h3 id="states">States</h3>
-<p>Valid states are <code>default</code>, <code>focused</code>, <code>hovered</code> and <code>pressed</code> (<code>StyleSpec.h:147-160</code>). Anything else, including <code>disabled</code>, is invalid and skipped.</p>
+<p>Valid states are <code>default</code>, <code>focused</code>, <code>hovered</code> and <code>pressed</code> (<code>StyleSpec.h:147-160</code>). Anything else, including <code>disabled</code>, is invalid and skipped (client-verified). State names are case-sensitive (<code>FOCUSED</code> is invalid) and repeating a state (<code>focused+focused</code>) is harmless. Client-verified selector rules: whitespace around the whole selector is trimmed (<code>" t:focused "</code> works), <code>t: focused</code> and <code>t:focused + hovered</code> are invalid, an empty state (<code>t:</code>) logs an error, a single bad state drops its whole selector (<code>t:bogus+focused</code>), and other selectors in the list still apply.</p>
 <p>Only the button family reads states: <code>button</code>, <code>button_exit</code>, <code>button_url</code>, <code>button_url_exit</code>, <code>image_button</code>, <code>image_button_exit</code> and <code>item_image_button</code> (<code>guiButton.cpp:655-669</code>; the model, hypertip and every other element take only the default state). A <code>$hovered</code> substyle on a label, field or checkbox is accepted and then never used.</p>
-<p>Quirk (from the source, not observed): <code>getStyleFromStatePropagation</code> (<code>StyleSpec.h:178-190</code>) applies every stored style whose state mask shares a bit with the current state, so a <code>focused+hovered</code> style may also apply to a button that is hovered and pressed but not focused. Avoid depending on combined states other than <code>hovered+pressed</code>.</p>
+<p>Which styles apply to which state (client-verified with <code>bgcolor</code> tints on a button). A style applies when all of its states are part of the button's effective state, and hovering counts as focused, pressing counts as hovered and focused:</p>
+<table>
+<thead>
+<tr>
+<th>Button is</th>
+<th><code>focused</code></th>
+<th><code>hovered</code></th>
+<th><code>focused+hovered</code></th>
+<th><code>pressed</code></th>
+<th><code>hovered+pressed</code></th>
+<th><code>focused+pressed</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>only focused (last button of the form, no mouse)</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hovered (not focused)</td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+<td><strong>yes</strong></td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>mouse button held down on it</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>This is a subset rule, <strong>not</strong> the "shares a bit" rule that a first reading of <code>getStyleFromStatePropagation</code> (<code>StyleSpec.h:178-190</code>) suggests: <code>hovered+pressed</code> and <code>focused+pressed</code> do not apply to a button that is only hovered.</li>
+<li>The practical quirk is the bold cells: a hovered button picks up <code>:focused</code> and <code>:focused+hovered</code> styles. Write <code>:hovered</code> if you only mean hover.</li>
+<li>The most specific style wins whatever the declaration order: <code>focused+hovered</code> beats <code>focused</code> when hovering, <code>hovered+pressed</code> beats <code>pressed</code> when pressing. A state style also beats a plain style for that state regardless of order.</li>
+<li>An empty value in a state style (<code>style[t:focused;bgcolor=]</code>) hides the plain value for that state (the button falls back to the engine default), it does not inherit it.</li>
+<li>When a <code>focused+hovered</code> style matches a hovered button, the button is drawn with the focused skin instead of the hovered skin.</li>
+<li>The <code>focused+pressed</code> cell for a button that is only focused was not run; it follows the same rule. Every other cell was run.</li>
+<li>Luanti gives focus to the last button of a formspec on its own. Keep that in mind when a button looks like it is in the <code>focused</code> state with no mouse near it.</li>
+</ul>
 <h3 id="lookup-order">Lookup order</h3>
 <p>When the engine creates an element, it merges the styles it has seen so far, later entries overriding earlier ones (<code>:5519-5557</code>):</p>
 <ol>
@@ -1358,7 +1428,7 @@
 <li><code>style_type[&lt;type&gt;]</code></li>
 <li><code>style[&lt;name&gt;]</code></li>
 </ol>
-<p>So a name always beats a type, there is no "more specific wins" rule beyond that, and only style elements <strong>before</strong> the element count. Inside one level, later style elements override earlier ones.</p>
+<p>So a name always beats a type whatever the declaration order, and only style elements <strong>before</strong> the element count. Inside one level, later style elements override earlier ones, and properties from several style elements for the same target are merged (client-verified, including <code>style[*]</code> beating <code>style_type[*]</code> and <code>style_type[button]</code> beating <code>style[*]</code>). Inside one level there is a further rule for states, see <a href="#states">States</a>.</p>
 <h3 id="types-and-parents">Types and parents</h3>
 <table>
 <thead>
@@ -1380,8 +1450,13 @@
 <td><code>:2403</code></td>
 </tr>
 <tr>
-<td><code>image_button</code>, <code>image_button_exit</code></td>
+<td><code>image_button</code></td>
 <td>none</td>
+<td><code>:2207</code></td>
+</tr>
+<tr>
+<td><code>image_button_exit</code></td>
+<td><code>image_button</code> (client-verified; the source line above only names <code>image_button</code>)</td>
 <td><code>:2207</code></td>
 </tr>
 <tr>
@@ -1600,6 +1675,7 @@
 </span><span id="__span-14-9">image_button[0,0;1.26,0.4;blank.png;_#;;;false]
 </span><span id="__span-14-10">container_end[]
 </span></code></pre></div>
+<p>The <code>:hovered</code> line is written but never displays (client-verified), see <a href="#the-label-hack">The label hack</a>.</p>
 <p><strong>Images, boxes and lists (verified).</strong></p>
 <div class="language-lua highlight"><pre><span></span><code><span id="__span-15-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Image</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"img1"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">noclip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-15-2"><span class="nv">gui</span><span class="p">.</span><span class="py">Image</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">noclip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
@@ -1625,11 +1701,13 @@
 <ul>
 <li>Unnamed elements with <code>on_event</code> are styled by their automatic name and are not reset.</li>
 <li>Labels, vertical labels, boxes, lists and item images cannot be styled by name, and images are matched by texture name.</li>
-<li>Stretched labels become <code>image_button</code>s and take their style with them.</li>
+<li>Stretched labels become <code>image_button</code>s and take their style with them. Only <code>hbox</code> <code>expand</code> does this, and a named label loses its name.</li>
 <li>Containers and layout boxes ignore styles; nothing cascades to children.</li>
 <li>States other than <code>focused</code>, <code>hovered</code>, <code>pressed</code> (and <code>default</code>) do not exist, and only buttons use them.</li>
 <li>Whitespace is allowed around a whole <code>sel</code> item but not around <code>+</code> or after <code>$</code>.</li>
-<li>A top-level <code>sel</code> is ignored only when there are substyles.</li>
+<li>A top-level <code>sel</code> is ignored only when there are substyles, and then it is emitted escaped (<code>sel=\$hovered</code>).</li>
+<li><code>$hovered</code>/<code>$pressed</code> substyles on a label-hack label are written but never shown.</li>
+<li>A hovered button also takes <code>:focused</code> and <code>:focused+hovered</code> styles; <code>pressed</code> combinations need a real press.</li>
 <li><code>gui.Hypertext</code> only reads <code>sound</code>.</li>
 <li>Box <code>colors</code> and <code>bordercolors</code> default to transparent.</li>
 <li>Flow's reset also undoes your own earlier <code>gui.StyleType</code> values for later elements.</li>
@@ -1639,10 +1717,21 @@
 <ol>
 <li><strong>A substyle without <code>sel</code> crashes.</strong> <code>style = {{bgcolor = "green"}}</code> raises <code>init.lua:200: attempt to index field 'sel' (a nil value)</code>.</li>
 <li><strong>One invalid selector can drop valid ones.</strong> In <code>sel = "hovered, $pressed"</code> the first item is invalid, so <code>selectors[1]</code> stays nil while <code>selectors[2]</code> is set (<code>init.lua:136-142</code>). <code>formspec_ast</code> walks the list with <code>ipairs</code>, so it writes <code>style_type[;bgcolor=...]</code> and the valid <code>$pressed</code> is lost. Using <code>selectors[#selectors + 1]</code> would avoid the hole.</li>
-<li><strong>A named element whose selectors are all invalid writes <code>style[;props]</code>.</strong> Verified output. From the engine source, an empty name is what unnamed buttons, labels, lists, boxes and item images are looked up with (<code>getStyleForElement(..., "")</code>), so that style would apply to all later elements of that kind and is never reset. Not observed in a client.</li>
+<li><strong>A named element whose selectors are all invalid writes <code>style[;props]</code>.</strong> Verified output. From the engine source, an empty name is what unnamed buttons, labels, lists, boxes and item images are looked up with (<code>getStyleForElement(..., "")</code>), so that style would apply to all later elements of that kind and is never reset. Client-verified: <code>style[;bgcolor=#00ff00]</code> colored a later unnamed button, an unnamed label and a box, and left a named button alone. <code>style_type[;...]</code> (bug 2) matches nothing, so it is harmless. An unnamed element's own <code>style[;...]</code> reset has the same empty name, so it would also reset values an earlier <code>gui.Style{selectors = {""}}</code> set.</li>
 <li><strong>Design note:</strong> the reset after an unnamed element also undoes earlier <code>gui.StyleType</code> values, including state selectors.</li>
 <li><strong>Documentation tooling:</strong> <code>generate_docs.py</code> writes <code>docs/elements.md</code>, but this repository has <code>docs/functional-elements.md</code>.</li>
+<li><strong>Label-hack labels ignore their hover and press styles.</strong> The overlay button (<code>expand.lua:56</code>) sits on top of the styled one, so the styled button is never hovered or pressed (client-verified). Fix idea: put the style on the overlay as well, or drop the overlay and keep the click blocking some other way.</li>
+<li><strong>A named label-hack label loses its name.</strong> Both replacement buttons are named <code>_#</code>, so the label cannot be selected by name.</li>
+<li><strong><code>sel = ""</code> writes an empty selector list.</strong> Unnamed elements get <code>style_type[;...]</code> plus a reset (harmless), named elements get <code>style[;...]</code> (leaks, see 3). Checking <code>#selectors &gt; 0</code> before inserting would avoid it.</li>
+<li><strong>Standalone <code>formspec_ast</code> does not escape <code>$</code>.</strong> Its fallback <code>core.formspec_escape</code> (used outside Luanti, for example in test harnesses) differs from the engine's, which also escapes <code>$</code>. Test harnesses should use the engine's function.</li>
 </ol>
+<h2 id="game-prepend">Game prepend</h2>
+<p>A game can set <code>player:set_formspec_prepend()</code>. Skyblock Zero's theme code does, with per-state <code>bgimg</code> styles for buttons and a <code>style_type[box;...]</code> color. That text is placed before every form's own elements, so:</p>
+<ul>
+<li>Any form without <code>no_prepend[]</code> starts with those styles, and Flow's resets only clear the properties Flow wrote (for example <code>bgcolor</code>), not the theme's <code>bgimg</code>.</li>
+<li><code>no_prepend[]</code> must come directly after <code>size[]</code> and <strong>before</strong> <code>real_coordinates[true]</code> (<code>lua_api.md</code>, "Elements"). In any other position it is silently ignored, which makes tests show the game's theme instead of engine defaults.</li>
+<li>Defaults quoted on this page (invisible <code>box</code>, grey default buttons, and so on) are engine defaults, as seen with <code>no_prepend[]</code>.</li>
+</ul>
 </article>
 </div>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
