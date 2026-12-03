@@ -4964,514 +4964,317 @@
 </tbody>
 </table>
 <h2 id="styling-more-details">More Details</h2>
-<p><a href="#styling-reference">Styling Reference</a> describes how flow turns the <code>style</code> field into formspec elements, exactly how <code>sel</code> is parsed, what Luanti does with the result, and a few quirks (including known bugs) that are not worth knowing for everyday use.</p></section><section class="print-page" id="styling-reference" heading-number="4.4"><h1 id="styling-reference-styling-reference">Styling Reference</h1>
-<p>This page explains how flow's styling works internally, from <code>flow.make_gui()</code> to the text that Luanti receives. <a href="#styling">Styling</a> covers everyday use and is enough for most forms. Read this page when a style does not do what you expect.</p>
-<p>Line numbers refer to the flow files in this repository. Engine references name files in the Luanti source (<code>src/gui/...</code> and <code>doc/lua_api.md</code>) at commit <code>27be994</code>. Statements marked <strong>client-verified</strong> were observed in a real client (the <code>luanti-sbz_ui-dev</code> 5.18.0 bundle, rendered with <code>no_prepend[]</code> so the game's theme prepend does not interfere; see <a href="#styling-reference-game-prepend">Game prepend</a>). Everything else about the engine is read from the source.</p>
-<h2 id="styling-reference-terms">Terms</h2>
-<table>
-<thead>
-<tr>
-<th>Term</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Style element</td>
-<td>A <code>style[...]</code> or <code>style_type[...]</code> item of a formspec. Luanti applies it to elements that come <strong>after</strong> it.</td>
-</tr>
-<tr>
-<td>Selector</td>
-<td>One entry in the first part of a style element, such as <code>btn1</code>, <code>button</code> or <code>button:hovered</code>.</td>
-</tr>
-<tr>
-<td>Base selector</td>
-<td>The part of a selector before the colon: an element <strong>name</strong> (<code>style[]</code>) or <strong>type</strong> (<code>style_type[]</code>).</td>
-</tr>
-<tr>
-<td>State</td>
-<td>The part after the colon, such as <code>hovered</code>. Several states are joined with <code>+</code>.</td>
-</tr>
-<tr>
-<td>Property</td>
-<td>A <code>name=value</code> pair, such as <code>bgcolor=red</code>.</td>
-</tr>
-<tr>
-<td>Substyle</td>
-<td>An array entry of an inline <code>style</code> table. It has a <code>sel</code> and its own properties.</td>
-</tr>
-<tr>
-<td>Named element</td>
-<td>For styling purposes, an element that flow styles with <code>style[name]</code>. See <a href="#styling-reference-named-and-unnamed-elements">Named and Unnamed Elements</a>.</td>
-</tr>
-<tr>
-<td>Engine</td>
-<td>The Luanti client, which does the actual styling.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="styling-reference-from-flowmake_gui-to-a-formspec">From <code>flow.make_gui()</code> to a formspec</h2>
-<ol>
-<li><code>flow.make_gui(build_func)</code> (<code>init.lua:470</code>) returns a form object holding <code>_build</code>. Nothing is built yet.</li>
-<li><code>form:show()</code>, <code>set_as_inventory_for()</code>, <code>show_hud()</code> and <code>render_to_formspec_string()</code> call <code>Form:_render()</code> (<code>init.lua:249</code>), which calls the build function (<code>init.lua:267</code>).</li>
-<li>The build function returns a tree of plain tables. <code>gui.Button{...}</code> only adds <code>type = "button"</code> to the table you give it (<code>widgets.lua:6-22</code>; <code>gui.StyleType</code> becomes <code>"style_type"</code>). A <code>style</code> field is therefore an ordinary field of the element table.</li>
-<li><code>render_ast()</code> (<code>init.lua:23</code>) computes sizes (<code>layout.lua</code>) and expands boxes (<code>expand.lua</code>). <code>hbox</code>, <code>vbox</code> and friends become plain <code>container</code>s.</li>
-<li><code>parse_callbacks()</code> (<code>input.lua:137</code>) removes <code>on_event</code> and gives automatic names to elements that have <code>on_event</code> but no <code>name</code> (<code>input.lua:249-256</code>).</li>
-<li><code>insert_shorthand_elements()</code> (<code>init.lua:184</code>) turns <code>node.style</code> into <code>style</code>/<code>style_type</code> elements placed directly before the element. It runs after step 5 on purpose, so automatic names are visible (<code>init.lua:286-288</code>). It also creates the tooltip and field helper elements.</li>
-<li><code>formspec_ast.ast_to_formspec()</code> (<code>init.lua:318</code>, <code>init.lua:400</code>) writes the text. Properties and selectors are turned into strings and escaped there.</li>
-<li>The engine parses the formspec, remembers every style element it sees, and looks up the style of each element as it parses it.</li>
-</ol>
-<p><code>node.style</code> is only ever <strong>created</strong> by your code (and by one hack in <code>expand.lua</code>, see <a href="#styling-reference-the-label-hack">The label hack</a>). It is <strong>read</strong> in three places: <code>insert_shorthand_elements</code> (<code>init.lua:189-202</code>), the layout code (<code>layout.lua:89</code>, <code>112-114</code>, <code>148-157</code>, <code>169</code>, <code>187</code>) and <code>expand.lua:48</code>. It is <strong>cleared</strong> only by the label hack (<code>expand.lua:66</code>).</p>
-<h2 id="styling-reference-the-style-table">The style table</h2>
+<p><a href="#styling-reference">Styling Reference</a> describes how flow turns the <code>style</code> field into formspec elements, exactly how <code>sel</code> is parsed, what Luanti does with the result, and a few quirks (including known bugs) that are not worth knowing for everyday use.</p></section><section class="print-page" id="styling-reference" heading-number="4.4"><h1 id="styling-reference-advanced-styling-reference">Advanced Styling Reference</h1>
+<p>This reference explains the less obvious parts of styling in Flow and how those styles are interpreted by Luanti. It is intended as a companion to the main <a href="#styling">Styling</a> guide: use the main guide for everyday styling, and this one when you need to understand selector behavior, precedence, element-specific limitations, or layout interactions.</p>
+<h2 id="styling-reference-the-styling-model">The styling model</h2>
+<p>Flow provides three ways to add formspec styles:</p>
+<ul>
+<li>An element's inline <code>style</code> field, which is convenient for styling one element.</li>
+<li><code>gui.Style</code>, which targets elements by name.</li>
+<li><code>gui.StyleType</code>, which targets elements by type.</li>
+</ul>
+<p>Luanti applies a style only to elements that appear after that style in the formspec. When more than one style matches an element, Luanti combines their properties according to the <a href="#styling-reference-style-precedence">lookup order</a>. A later matching style can override an earlier value, but a name-specific style has higher priority than a type-wide style.</p>
+<p>Styles do not cascade through Flow's layout containers. Styling a <code>gui.VBox</code>, <code>gui.HBox</code>, or other container does not style its children. Apply styles to the individual elements instead.</p>
+<h2 id="styling-reference-inline-style-tables">Inline style tables</h2>
+<p>An inline <code>style</code> table can contain ordinary properties and state-specific substyles:</p>
 <div class="language-lua highlight"><pre><span></span><code><span id="__span-0-1"><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w">                         </span><span class="c1">-- property</span>
-</span><span id="__span-0-3"><span class="w">    </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span><span class="w">                     </span><span class="c1">-- property</span>
-</span><span id="__span-0-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">-- substyle 1</span>
-</span><span id="__span-0-5"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$pressed, $focused"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"yellow"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">-- substyle 2</span>
+</span><span id="__span-0-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#333333"</span><span class="p">,</span>
+</span><span id="__span-0-3"><span class="w">    </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span>
+</span><span id="__span-0-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#555555"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-0-5"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#222222"</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-0-6"><span class="p">}</span>
 </span></code></pre></div>
-<ul>
-<li><strong>String keys</strong> (except <code>sel</code>) are ordinary properties (<code>extract_props</code>, <code>init.lua:173-179</code>).</li>
-<li><strong>Array entries</strong> (read with <code>ipairs</code>, <code>init.lua:199</code>) are substyles. Each needs a <code>sel</code> string. A substyle without <code>sel</code> crashes flow, see <a href="#styling-reference-potential-bugs">Potential bugs</a>.</li>
-<li>Ordinary properties and substyles can be in the same table. Inside a substyle only string keys other than <code>sel</code> are properties.</li>
-<li><code>sel</code> in the top-level table is stripped only when the table also has array entries (<code>init.lua:191-196</code>). Without array entries it is passed on as a property named <code>sel</code> (<code>style = {sel = "$hovered"}</code> emits <code>sel=\$hovered</code>, because <code>$</code> is escaped, which the engine ignores).</li>
-<li>The style table is never modified, so one table can be shared by many elements (<code>init.lua:192-194</code>).</li>
-<li>Property names are passed through unchanged. The engine lowercases them, so <code>BGCOLOR</code> works.</li>
-<li>An empty property set emits nothing (<code>init.lua:127-130</code>). <code>style = {}</code> and a table with only substyles emit no element for the main part.</li>
-</ul>
-<h3 id="styling-reference-what-each-part-becomes">What each part becomes</h3>
-<p>For one element, in this order and all placed before it:</p>
-<ol>
-<li>one element for the main properties (if any),</li>
-<li>one element for each substyle, in array order.</li>
-</ol>
-<p>Nothing cascades: a substyle does not inherit from the main properties inside Flow. The engine merges them, see <a href="#styling-reference-lookup-order">Lookup order</a>.</p>
-<p>Verified: an unnamed button with properties and three substyles.</p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-1-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span>
-</span><span id="__span-1-3"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered, $pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"blue"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-5"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered+pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-6"><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<p>String-keyed entries are ordinary style properties. Array entries are substyles, and each substyle must have a <code>sel</code> string. The <code>sel</code> key is special only inside a substyle; do not put it at the top level.</p>
+<p>Flow emits the ordinary properties first, followed by the substyles in array order. The substyles do not form a separate inheritance layer. Luanti combines all matching style declarations when it creates the element.</p>
+<p>The style table is not modified when Flow uses it, so you can share a table between multiple elements:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-1-1"><span class="kd">local</span><span class="w"> </span><span class="nv">primary_style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#333333"</span><span class="p">,</span>
+</span><span id="__span-1-3"><span class="w">    </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span>
+</span><span id="__span-1-4"><span class="p">}</span>
+</span><span id="__span-1-5">
+</span><span id="__span-1-6"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Save"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">primary_style</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-7"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Apply"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">primary_style</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1">style_type[button;bgcolor=red]
-</span><span id="__span-2-2">style_type[button:hovered;bgcolor=green]
-</span><span id="__span-2-3">style_type[button:hovered,button:pressed;bgcolor=blue]
-</span><span id="__span-2-4">style_type[button:hovered+pressed;bgcolor=white]
-</span><span id="__span-2-5">button[0.3,0.3;1.6,0.8;;B]
-</span><span id="__span-2-6">style_type[button:hovered+pressed;bgcolor=]
-</span><span id="__span-2-7">style_type[button:hovered,button:pressed;bgcolor=]
-</span><span id="__span-2-8">style_type[button:hovered;bgcolor=]
-</span><span id="__span-2-9">style_type[button;bgcolor=]
+<p>Property values are converted to strings. Numbers and booleans are useful, but nested tables are not valid property values. An empty string is meaningful: it resets that property in Luanti.</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-2-1"><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><span class="w">    </span><span class="nv">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-2-3"><span class="w">    </span><span class="nv">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span>
+</span><span id="__span-2-4"><span class="w">    </span><span class="nv">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mono,bold"</span><span class="p">,</span>
+</span><span id="__span-2-5"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="c1">-- reset to the engine's default for this property</span>
+</span><span id="__span-2-6"><span class="p">}</span>
 </span></code></pre></div>
-<p>The same with <code>name = "b1"</code> gives <code>style[b1;...]</code>, <code>style[b1:hovered;...]</code> and <code>style[b1:hovered,b1:pressed;...]</code>, with no resets.</p>
-<h2 id="styling-reference-sel"><code>sel</code></h2>
-<p><code>sel</code> is a Flow feature, only valid inside a substyle. The engine never sees it.</p>
-<p>Processing (<code>init.lua:136-143</code>, <code>init.lua:200</code>):</p>
-<ol>
-<li><code>substyle.sel:split(",")</code>. Luanti's <code>split</code> drops empty items, so <code>"$hovered,,$pressed,"</code> has two items.</li>
-<li>Each item is matched with <code>^%s*$(.-)%s*$</code>. The <code>$</code> is a <strong>literal dollar sign and is required</strong>. Whitespace around the whole item is removed. What follows the <code>$</code> (also trimmed at the end) is the suffix.</li>
-<li>Valid item: <code>&lt;base selector&gt;:&lt;suffix&gt;</code>. Invalid item (no <code>$</code> at the start): skipped, and flow logs <code>[flow] Invalid style selector: &lt;item&gt;</code> as a warning.</li>
-</ol>
-<p>Flow does <strong>not</strong> check the suffix. It is copied as written, so the engine decides if it is valid.</p>
-<table>
-<thead>
-<tr>
-<th><code>sel</code></th>
-<th>Selector for an unnamed button</th>
-<th>Note</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>"$hovered"</code></td>
-<td><code>button:hovered</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>"   $hovered   "</code></td>
-<td><code>button:hovered</code></td>
-<td>Outer whitespace trimmed</td>
-</tr>
-<tr>
-<td><code>"$hovered, $pressed"</code></td>
-<td><code>button:hovered,button:pressed</code></td>
-<td>Either state</td>
-</tr>
-<tr>
-<td><code>"$hovered+pressed"</code></td>
-<td><code>button:hovered+pressed</code></td>
-<td>Both states</td>
-</tr>
-<tr>
-<td><code>"$hovered + pressed"</code></td>
-<td><code>button:hovered + pressed</code></td>
-<td><strong>Invalid in the engine</strong>, see <a href="#styling-reference-states">States</a></td>
-</tr>
-<tr>
-<td><code>"$ hovered"</code></td>
-<td><code>button: hovered</code></td>
-<td>Invalid in the engine</td>
-</tr>
-<tr>
-<td><code>"$"</code></td>
-<td><code>button:</code></td>
-<td>Engine logs an error and skips it</td>
-</tr>
-<tr>
-<td><code>"hovered"</code></td>
-<td>none</td>
-<td>Skipped with a warning</td>
-</tr>
-<tr>
-<td><code>""</code></td>
-<td>none</td>
-<td>Empty selector list: writes <code>style_type[;...]</code> (unnamed) or <code>style[;...]</code> (named), see <a href="#styling-reference-potential-bugs">Potential bugs</a></td>
-</tr>
-</tbody>
-</table>
-<p>There is no way to select anything other than the element itself: <code>$</code> is not a wildcard or a variable, only "the base selector of this element".</p>
-<h2 id="styling-reference-named-and-unnamed-elements">Named and Unnamed Elements</h2>
-<p>Luanti has two kinds of style element: <code>style[name;...]</code> matches the <code>name</code> of an element, and <code>style_type[type;...]</code> matches its type. Flow picks between them in <code>insert_shorthand_elements</code> (<code>init.lua:132-133</code>):</p>
+<p>Property names are passed to Luanti, which treats them case-insensitively. Use the documented property names in lowercase for readability.</p>
+<h2 id="styling-reference-writing-selectors-with-sel">Writing selectors with <code>sel</code></h2>
+<p><code>sel</code> is Flow's shorthand for writing a state selector on the element that owns the inline style. It is not sent to Luanti. Start each selector item with <code>$</code>, followed by the state name:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-3-1"><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#555555"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>You can specify multiple selector items, separated by commas. A comma means either selector may match. A plus sign combines states, meaning all listed states must match:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-4-1"><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered, $pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#555555"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-2"><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered+pressed"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#222222"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Whitespace around an entire comma-separated item is removed. Do not put whitespace after <code>$</code> or around <code>+</code>:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-5-1"><span class="s2">"$hovered"</span><span class="w">          </span><span class="c1">-- valid</span>
+</span><span id="__span-5-2"><span class="s2">"  $hovered  "</span><span class="w">      </span><span class="c1">-- valid</span>
+</span><span id="__span-5-3"><span class="s2">"$hovered, $pressed"</span><span class="w"> </span><span class="c1">-- valid</span>
+</span><span id="__span-5-4"><span class="s2">"$hovered+pressed"</span><span class="w">  </span><span class="c1">-- valid</span>
+</span><span id="__span-5-5"><span class="s2">"$hovered + pressed"</span><span class="w"> </span><span class="c1">-- invalid in Luanti</span>
+</span><span id="__span-5-6"><span class="s2">"$ hovered"</span><span class="w">         </span><span class="c1">-- invalid</span>
+</span></code></pre></div>
+<p>The <code>$</code> is required. An item such as <code>"hovered"</code> is not interpreted as a state selector. Flow does not validate state names, so use only states supported by Luanti and listed below.</p>
+<p>There is no wildcard or variable meaning attached to <code>$</code>: it means "the selector for the element this inline style belongs to."</p>
+<h2 id="styling-reference-named-and-unnamed-elements">Named and unnamed elements</h2>
+<p>Luanti has two kinds of style selector:</p>
 <ul>
-<li><strong>Named</strong> (<code>node.name</code> is set and is not <code>"_#"</code>): <code>style[&lt;name&gt;...]</code>, applied to that element only. Nothing is reset.</li>
-<li><strong>Unnamed</strong> (no <code>name</code>, or <code>name == "_#"</code>): <code>style_type[&lt;type&gt;...]</code>, which would affect every later element of that type, so flow adds a second <code>style_type</code> with the same selectors and every property set to <code>""</code> directly <strong>after</strong> the element (<code>init.lua:154-168</code>). Resets are written in reverse order of the styles.</li>
+<li><code>style[name;...]</code> targets an element by its formspec name.</li>
+<li><code>style_type[type;...]</code> targets elements by their element type.</li>
 </ul>
-<p>The reset uses the engine's rule that an empty value resets a property (<code>StyleSpec.h:388-400</code>). It also undoes the same properties set earlier by your own <code>gui.StyleType</code> for every later element of that type. This is the "styling an unnamed element can undo other styles" warning in <a href="#styling-inline-syntax">Styling</a>.</p>
-<p>Facts that follow from the code:</p>
-<ul>
-<li><strong>An unnamed element with <code>on_event</code> counts as named.</strong> <code>parse_callbacks</code> gives it a name like <code>_#0</code> before styles are written, so it gets <code>style[_#0;...]</code> and no reset (<code>input.lua:251-255</code>, verified).</li>
-<li><strong><code>"_#"</code> is not an automatic name.</strong> The literal name <code>_#</code> is used only by the <a href="#styling-reference-the-label-hack">label hack</a> (<code>expand.lua:46</code>, <code>60</code>). Automatic names are <code>_#0</code>, <code>_#1</code>, ... (hexadecimal).</li>
-<li><strong>Some elements cannot be styled by name</strong> (engine). See <a href="#styling-reference-elements-that-ignore-names">Elements that ignore names</a>. For these, leave <code>name</code> off if you want an inline style to work, because a named inline style is written as <code>style[name;...]</code>.</li>
-<li><strong>Embedded forms</strong> (<code>form:embed{name = "x"}</code>) prefix names with <code>_#x#</code> (<code>embed.lua:74</code>). Flow prefixes the selectors of <code>style</code> elements (<code>gui.Style</code>, <code>embed.lua:36-40</code>) but not of <code>style_type</code> elements. Inline styles are made after embedding, so they use the already prefixed name. Verified: <code>gui.Style{selectors={"ib"}}</code> became <code>style[_#emb#ib,...]</code>, while <code>gui.StyleType{selectors={"button"}}</code> stayed <code>style_type[button;...]</code> and so also affects buttons after the embed.</li>
-<li>A style on a hidden element (<code>visible = false</code>) is removed with the element (verified).</li>
-<li>A style on a container, <code>gui.VBox</code>, <code>gui.HBox</code> or the root element emits <code>style_type[container;...]</code> (or <code>style[name;...]</code> if named). The engine never looks up styles for containers, so this does nothing and nothing is inherited by the children (verified output, engine from the source). Style each child.</li>
-</ul>
-<h3 id="styling-reference-elements-that-ignore-names">Elements that ignore names</h3>
-<p>The engine looks these up with an empty name (<code>guiFormSpecMenu.cpp</code>), so <code>style[some_name;...]</code> never matches them:</p>
+<p>Flow chooses between them for an inline style. If the element has a name, Flow targets that name. If it has no name, Flow targets the element type.</p>
+<p>For an unnamed element, Flow also emits a reset immediately after that element. The reset clears the properties from the inline style so they do not unintentionally affect later elements of the same type. This has an important side effect: the reset can also clear matching values that an earlier <code>gui.StyleType</code> declaration set for that type. Avoid mixing type-wide styles and inline styles on unnamed elements without considering where the elements appear.</p>
+<p>An element with an <code>on_event</code> callback is normally given an automatic name by Flow. Its inline style therefore targets that generated name rather than the element type, and no type-style reset is needed.</p>
+<h3 id="styling-reference-elements-with-special-name-lookup">Elements with special name lookup</h3>
+<p>Some Luanti elements are not looked up by the name supplied in the formspec. As a result, a name-targeted inline style will not match them:</p>
 <table>
 <thead>
 <tr>
 <th>Element</th>
-<th>Lookup</th>
-<th>Source</th>
+<th>How Luanti identifies it for styling</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>label</code>, <code>vertlabel</code></td>
-<td>name <code>""</code></td>
-<td><code>:1976</code>, <code>:2076</code></td>
+<td>Empty name</td>
 </tr>
 <tr>
 <td><code>box</code></td>
-<td>name <code>""</code></td>
-<td><code>:2451</code></td>
+<td>Empty name</td>
 </tr>
 <tr>
 <td><code>list</code></td>
-<td>name <code>""</code></td>
-<td><code>:532</code></td>
+<td>Empty name</td>
 </tr>
 <tr>
 <td><code>item_image</code></td>
-<td>name <code>""</code></td>
-<td><code>:1009</code></td>
+<td>Empty name</td>
 </tr>
 <tr>
 <td><code>image</code></td>
-<td>the <strong>texture name</strong></td>
-<td><code>:808-830</code>, <code>:895</code></td>
+<td>Texture name</td>
 </tr>
 </tbody>
 </table>
-<p>Flow does not know this. An inline style on a <code>gui.Label</code> that has a <code>name</code> is written as <code>style[lbl;textcolor=red]</code> (verified output), which is never matched, and no reset follows. Leave the <code>name</code> off such elements, or use <code>gui.StyleType</code>. Elements that are looked up by their name: buttons (all kinds), <code>checkbox</code>, <code>scrollbar</code>, <code>animated_image</code>, <code>table</code>, <code>textlist</code>, <code>dropdown</code>, <code>field</code>, <code>pwdfield</code>, <code>textarea</code>, <code>tabheader</code>, <code>model</code>, and <code>hypertext</code> (which only reads <code>sound</code>).</p>
-<h3 id="styling-reference-the-label-hack">The label hack</h3>
-<p>A label that is stretched (<code>expand = true</code> in an <code>hbox</code>, or <code>align_h</code> of <code>"fill"</code> or <code>"center"</code> in any box) cannot be a real label because labels have no width in Luanti. <code>expand.lua:4-69</code> replaces it with a container holding two <code>image_button</code>s named <code>_#</code>, and <strong>moves the label's <code>style</code> to the first button</strong> (<code>expand.lua:48</code>, <code>66</code>). <code>expand = true</code> in a <code>vbox</code> expands vertically and does not trigger the hack, and neither does <code>vertlabel</code>. Results (verified):</p>
+<p>For these elements, leave the element's <code>name</code> unset when relying on Flow's inline <code>style</code> field, or use a suitable <code>gui.StyleType</code> declaration. For images, the engine uses the texture name rather than the element name.</p>
+<p>Buttons, checkboxes, scrollbars, animated images, tables, text lists, dropdowns, fields, password fields, text areas, tab headers, models, and hypertext elements use their formspec names for style lookup.</p>
+<h3 id="styling-reference-stretched-labels">Stretched labels</h3>
+<p>A label that needs more width than its text occupies cannot always be represented as a normal Luanti label. Flow may render a stretched label as an <code>image_button</code> instead. This can happen when a label is expanded horizontally in an <code>hbox</code>, or when its horizontal alignment is set to <code>"fill"</code> or <code>"center"</code>.</p>
+<p>When that happens, style it as an image button, not as a label. In particular:</p>
 <ul>
-<li>The style is written as <code>style_type[image_button;...]</code> plus a reset, because the name is <code>_#</code>.</li>
-<li>The label's own <code>name</code> is lost (both buttons are named <code>_#</code>), so <code>gui.Style{selectors = {"mylabel"}}</code> cannot match it.</li>
-<li>A <code>gui.StyleType{selectors = {"label"}}</code> no longer affects that label. Selectors for <code>image_button</code> do.</li>
-<li><code>$hovered</code> and <code>$pressed</code> substyles are written but <strong>do not show</strong> (client-verified): the second, label-less button (<code>expand.lua:56</code>, "Overlay button to prevent clicks") covers the first and receives the hover and press, so the styled button never leaves its default state. Only the main properties take effect (<code>textcolor</code>, <code>font_size</code>, ...). The hacked label is also drawn centered, like any button text.</li>
-<li>Flow also writes <code>style[_#;bgimg=;bgimg_pressed=]</code> and <code>style[_#:hovered,_#:pressed;bgimg=]</code> first (<code>expand.lua:17-36</code>).</li>
+<li><code>gui.StyleType</code> selectors for <code>label</code> will not affect it; use selectors for <code>image_button</code>.</li>
+<li>A name assigned to the original label is not retained by the replacement element.</li>
+<li>Hover and pressed substyles do not visibly work on this replacement label. Use its ordinary style properties for its appearance.</li>
 </ul>
-<p>Plain labels, and labels with <code>align_h = "start"</code> or <code>"end"</code>, stay real labels. Rule of thumb: if the label has a width that is not just its text, it is a button.</p>
-<h2 id="styling-reference-what-flow-does-and-what-the-engine-does">What Flow does and what the engine does</h2>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Done by</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Reading the <code>style</code> table, substyles, <code>sel</code></td>
-<td>Flow</td>
-<td><code>init.lua:126-202</code></td>
-</tr>
-<tr>
-<td>Choosing <code>style</code> or <code>style_type</code>, resets</td>
-<td>Flow</td>
-<td><code>init.lua:132-168</code></td>
-</tr>
-<tr>
-<td>Auto names, label hack, embed prefixes</td>
-<td>Flow</td>
-<td><code>input.lua:249-256</code>, <code>expand.lua</code>, <code>embed.lua</code></td>
-</tr>
-<tr>
-<td>Using <code>font_size</code> (<code>*N</code>) and list <code>size</code>/<code>spacing</code> for layout</td>
-<td>Flow</td>
-<td><code>layout.lua:75-123</code></td>
-</tr>
-<tr>
-<td>Converting values to strings, escaping, joining</td>
-<td><code>formspec_ast</code></td>
-<td><code>core.lua</code> (<code>unparse_ellipsis</code>)</td>
-</tr>
-<tr>
-<td>Splitting selectors and states, checking states</td>
-<td>Engine</td>
-<td><code>guiFormSpecMenu.cpp:2802-2941</code></td>
-</tr>
-<tr>
-<td>Ignoring unknown properties</td>
-<td>Engine</td>
-<td><code>:2833-2842</code></td>
-</tr>
-<tr>
-<td>Merging styles, name versus type priority</td>
-<td>Engine</td>
-<td><code>:5519-5557</code></td>
-</tr>
-<tr>
-<td>Applying states and drawing</td>
-<td>Engine</td>
-<td><code>guiButton.cpp:655-669</code></td>
-</tr>
-</tbody>
-</table>
-<p>Flow does not know which properties or states exist. Everything not listed as "Flow" above is engine behaviour and can change with the Luanti version.</p>
-<h2 id="styling-reference-values">Values</h2>
-<p>Properties are turned into text by <code>formspec_ast</code> (<code>core.lua</code>, <code>unparse_ellipsis</code>): every value goes through <code>tostring()</code> and is joined as <code>key=value</code>.</p>
+<p>A vertically expanded label in a <code>vbox</code> does not trigger this behavior. Plain labels, and labels aligned to <code>"start"</code> or <code>"end"</code>, remain normal labels.</p>
+<h2 id="styling-reference-states">States</h2>
+<p>The supported style states are:</p>
 <ul>
-<li>Numbers and booleans work (<code>border = false</code> gives <code>border=false</code>, <code>alpha = 0.5</code> gives <code>alpha=0.5</code>).</li>
-<li>Tables are not supported (they would become something like <code>table: 0x...</code>).</li>
-<li><code>""</code> gives <code>prop=</code>, which <strong>resets</strong> the property in the engine (<code>lua_api.md</code>, "Styling Formspecs").</li>
-<li>Special characters are escaped: <code>font = "mono,bold"</code> gives <code>font=mono\,bold</code>, and <code>;</code>, <code>[</code>, <code>]</code>, <code>\</code> and <code>$</code> are escaped too (<code>core.formspec_escape</code>; <code>formspec_ast</code>'s fallback outside Luanti omits <code>$</code>). The engine unescapes and trims the value (<code>guiFormSpecMenu.cpp:2830-2831</code>).</li>
-<li><code>pairs()</code> is used, so properties come out in an arbitrary order. This does not matter, since all properties of one element are applied together.</li>
+<li><code>default</code></li>
+<li><code>focused</code></li>
+<li><code>hovered</code></li>
+<li><code>pressed</code></li>
 </ul>
-<p>Layout exceptions (Flow reads the value too, <code>layout.lua</code>):</p>
+<p>State names are case-sensitive. There is no <code>disabled</code> style state.</p>
+<p>Only the button family uses interactive states: <code>button</code>, <code>button_exit</code>, <code>button_url</code>, <code>button_url_exit</code>, <code>image_button</code>, <code>image_button_exit</code>, and <code>item_image_button</code>. A state selector on a label, field, checkbox, or other non-button element may be accepted as a style declaration, but it will not produce a state-specific appearance.</p>
+<h3 id="styling-reference-how-button-states-combine">How button states combine</h3>
+<p>A button's effective state includes more than one state at a time:</p>
 <ul>
-<li><code>font_size</code> changes the size of labels, buttons and field default text only as a <strong>string starting with <code>*</code></strong> (<code>parse_font_size</code>, <code>layout.lua:75-80</code>). <code>"+2"</code>, <code>"16"</code> and numbers change the drawn text but not the size Flow reserves. Field and checkbox labels ignore it (<code>layout.lua:180</code>, <code>207</code>). Labels with a fixed <code>h</code> ignore it with a warning (<code>layout.lua:148-158</code>).</li>
-<li>List <code>size</code> and <code>spacing</code> count only as <code>"N,N"</code> with whole non-negative numbers (<code>layout.lua:99-106</code>). Spaces around the numbers are allowed (<code>" 2 , 2 "</code> counts). The engine accepts more (a single number, decimals), so then Flow's idea of the size differs from what is drawn.</li>
-<li>Only top-level properties are read. A substyle never changes the layout.</li>
+<li>A hovered button also counts as focused.</li>
+<li>A pressed button counts as focused and hovered as well as pressed.</li>
+<li>A button can be focused without being hovered.</li>
 </ul>
-<h2 id="styling-reference-what-the-engine-does-with-styles">What the engine does with styles</h2>
-<h3 id="styling-reference-parsing-guiformspecmenucpp2802-2941">Parsing (<code>guiFormSpecMenu.cpp:2802-2941</code>)</h3>
-<ul>
-<li>The element is split at <code>;</code>. The first part holds the selectors, the rest hold properties.</li>
-<li>Properties without <code>=</code> are skipped (error logged). Property names are lowercased. Unknown names are ignored silently (the "warn once" check at <code>:2835</code> is inverted, so it never warns).</li>
-<li>The selector list is split at <code>,</code> and <strong>empty items are kept</strong>. Each selector is trimmed, then split at the <strong>first</strong> <code>:</code>. The state part is split at <code>+</code> and each state is looked up <strong>without trimming</strong>.</li>
-<li>An empty state logs an error. An unknown state is skipped (logged only at info level). In both cases that selector is dropped, other selectors in the list still apply.</li>
-<li>The old <code>bgcolor_hovered</code>, <code>bgimg_hovered</code>, <code>fgimg_hovered</code>, <code>*_pressed</code> properties are converted into hovered and pressed states.</li>
-</ul>
-<h3 id="styling-reference-states">States</h3>
-<p>Valid states are <code>default</code>, <code>focused</code>, <code>hovered</code> and <code>pressed</code> (<code>StyleSpec.h:147-160</code>). Anything else, including <code>disabled</code>, is invalid and skipped (client-verified). State names are case-sensitive (<code>FOCUSED</code> is invalid) and repeating a state (<code>focused+focused</code>) is harmless. Client-verified selector rules: whitespace around the whole selector is trimmed (<code>" t:focused "</code> works), <code>t: focused</code> and <code>t:focused + hovered</code> are invalid, an empty state (<code>t:</code>) logs an error, a single bad state drops its whole selector (<code>t:bogus+focused</code>), and other selectors in the list still apply.</p>
-<p>Only the button family reads states: <code>button</code>, <code>button_exit</code>, <code>button_url</code>, <code>button_url_exit</code>, <code>image_button</code>, <code>image_button_exit</code> and <code>item_image_button</code> (<code>guiButton.cpp:655-669</code>; the model, hypertip and every other element take only the default state). A <code>$hovered</code> substyle on a label, field or checkbox is accepted and then never used.</p>
-<p>Which styles apply to which state (client-verified with <code>bgcolor</code> tints on a button). A style applies when all of its states are part of the button's effective state, and hovering counts as focused, pressing counts as hovered and focused:</p>
-<table>
-<thead>
-<tr>
-<th>Button is</th>
-<th><code>focused</code></th>
-<th><code>hovered</code></th>
-<th><code>focused+hovered</code></th>
-<th><code>pressed</code></th>
-<th><code>hovered+pressed</code></th>
-<th><code>focused+pressed</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>only focused (last button of the form, no mouse)</td>
-<td>yes</td>
-<td>no</td>
-<td>no</td>
-<td>no</td>
-<td>no</td>
-<td>no</td>
-</tr>
-<tr>
-<td>hovered (not focused)</td>
-<td><strong>yes</strong></td>
-<td>yes</td>
-<td><strong>yes</strong></td>
-<td>no</td>
-<td>no</td>
-<td>no</td>
-</tr>
-<tr>
-<td>mouse button held down on it</td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>This is a subset rule, <strong>not</strong> the "shares a bit" rule that a first reading of <code>getStyleFromStatePropagation</code> (<code>StyleSpec.h:178-190</code>) suggests: <code>hovered+pressed</code> and <code>focused+pressed</code> do not apply to a button that is only hovered.</li>
-<li>The practical quirk is the bold cells: a hovered button picks up <code>:focused</code> and <code>:focused+hovered</code> styles. Write <code>:hovered</code> if you only mean hover.</li>
-<li>The most specific style wins whatever the declaration order: <code>focused+hovered</code> beats <code>focused</code> when hovering, <code>hovered+pressed</code> beats <code>pressed</code> when pressing. A state style also beats a plain style for that state regardless of order.</li>
-<li>An empty value in a state style (<code>style[t:focused;bgcolor=]</code>) hides the plain value for that state (the button falls back to the engine default), it does not inherit it.</li>
-<li>When a <code>focused+hovered</code> style matches a hovered button, the button is drawn with the focused skin instead of the hovered skin.</li>
-<li>The <code>focused+pressed</code> cell for a button that is only focused was not run; it follows the same rule. Every other cell was run.</li>
-<li>Luanti gives focus to the last button of a formspec on its own. Keep that in mind when a button looks like it is in the <code>focused</code> state with no mouse near it.</li>
-</ul>
-<h3 id="styling-reference-lookup-order">Lookup order</h3>
-<p>When the engine creates an element, it merges the styles it has seen so far, later entries overriding earlier ones (<code>:5519-5557</code>):</p>
+<p>A style applies when all states in its selector are present in the button's effective state. For example, a hovered button matches <code>:focused</code>, <code>:hovered</code>, and <code>:focused+hovered</code>. It does not match <code>:pressed</code> or <code>:hovered+pressed</code> until it is actually pressed.</p>
+<p>This means <code>:focused</code> can affect a button when the pointer is over it. Use <code>:hovered</code> when the intention is to change the appearance only on hover.</p>
+<p>When multiple state selectors match, the more specific combination wins. A state-specific style takes priority over the plain, default style for that state, regardless of declaration order. A property set to an empty string in a state-specific style falls back to the engine default for that state; it does not inherit the ordinary value from the element's base style.</p>
+<p>Luanti may give focus to a button automatically, including the last button in a form. Keep this in mind when a button appears focused even when the pointer is elsewhere.</p>
+<h2 id="styling-reference-style-precedence">Style precedence</h2>
+<p>Luanti merges matching styles in this order, from lower to higher priority:</p>
 <ol>
 <li><code>style_type[*]</code></li>
 <li><code>style[*]</code></li>
-<li><code>style_type[&lt;parent type&gt;]</code></li>
-<li><code>style_type[&lt;type&gt;]</code></li>
-<li><code>style[&lt;name&gt;]</code></li>
+<li><code>style_type[parent_type]</code></li>
+<li><code>style_type[element_type]</code></li>
+<li><code>style[element_name]</code></li>
 </ol>
-<p>So a name always beats a type whatever the declaration order, and only style elements <strong>before</strong> the element count. Inside one level, later style elements override earlier ones, and properties from several style elements for the same target are merged (client-verified, including <code>style[*]</code> beating <code>style_type[*]</code> and <code>style_type[button]</code> beating <code>style[*]</code>). Inside one level there is a further rule for states, see <a href="#styling-reference-states">States</a>.</p>
-<h3 id="styling-reference-types-and-parents">Types and parents</h3>
+<p>The practical consequences are:</p>
+<ul>
+<li>A name-specific style wins over a type-wide style, regardless of declaration order.</li>
+<li>A more specific element type wins over a style for its parent type.</li>
+<li>Within the same selector level, later declarations override earlier values.</li>
+<li>Properties from several matching styles are merged; a later declaration overrides only the properties it sets.</li>
+<li>Only declarations that appear before the element can affect it.</li>
+</ul>
+<p>A game can also add styles before a form, for example through a formspec prepend. Those styles participate in the same precedence rules. Flow's inline reset clears the properties from that inline style; it does not clear unrelated properties supplied by an earlier theme.</p>
+<h3 id="styling-reference-element-type-inheritance">Element type inheritance</h3>
+<p>Some element types inherit styling from a parent type. The commonly relevant relationships are:</p>
 <table>
 <thead>
 <tr>
-<th>Type</th>
-<th>Parent</th>
-<th>Source</th>
+<th>Element type</th>
+<th>Parent type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>button_exit</code>, <code>button_url</code>, <code>button_url_exit</code></td>
 <td><code>button</code></td>
-<td><code>:1084</code></td>
 </tr>
 <tr>
 <td><code>item_image_button</code></td>
-<td><code>image_button</code> (not <code>button</code>)</td>
-<td><code>:2403</code></td>
-</tr>
-<tr>
 <td><code>image_button</code></td>
-<td>none</td>
-<td><code>:2207</code></td>
 </tr>
 <tr>
 <td><code>image_button_exit</code></td>
-<td><code>image_button</code> (client-verified; the source line above only names <code>image_button</code>)</td>
-<td><code>:2207</code></td>
+<td><code>image_button</code></td>
 </tr>
 <tr>
 <td><code>animated_image</code></td>
 <td><code>image</code></td>
-<td><code>:961</code></td>
 </tr>
 <tr>
 <td><code>pwdfield</code></td>
 <td><code>field</code></td>
-<td><code>:1527</code></td>
 </tr>
 <tr>
 <td><code>vertlabel</code></td>
 <td><code>label</code></td>
-<td><code>:2076</code></td>
-</tr>
-<tr>
-<td><code>textarea</code></td>
-<td>none</td>
-<td><code>:1567</code></td>
 </tr>
 </tbody>
 </table>
-<p>The type keys are the raw element types. <code>style_type[button_url]</code> and <code>style_type[image_button_exit]</code> work even though <code>lua_api.md</code> does not list them. The flow type of <code>gui.ButtonUrlExit</code> is <code>button_url_exit</code>.</p>
-<h2 id="styling-reference-properties">Properties</h2>
-<p>Flow passes every property through, so any property the engine knows can be used. The engine's list is <code>StyleSpec::GetPropertyByName</code> (<code>StyleSpec.h:70-130</code>) and the documented per-element list is in <code>lua_api.md</code> ("Valid Properties", line 3900). Which element reads what (from the <code>getDefaultStyleForElement</code>/<code>getStyleForElement</code> call sites in <code>guiFormSpecMenu.cpp</code> and the element classes):</p>
+<p>A style for a parent type can therefore provide defaults for its child types. A style for the more specific child type overrides it.</p>
+<h2 id="styling-reference-which-properties-each-element-uses">Which properties each element uses</h2>
+<p>Flow passes style properties through to Luanti. Luanti ignores properties that an element does not use, so a property being accepted by Flow does not mean it will affect every element.</p>
 <table>
 <thead>
 <tr>
 <th>Element type</th>
-<th>Properties read</th>
-<th>Notes</th>
+<th>Properties used</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>button</code> family</td>
-<td><code>alpha</code>, <code>bgcolor</code>, <code>bgimg</code>, <code>bgimg_middle</code>, <code>border</code>, <code>content_offset</code>, <code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>padding</code>, <code>sound</code>, <code>textcolor</code>, plus states</td>
-<td><code>image_button</code> types also <code>fgimg</code>, <code>fgimg_middle</code></td>
+<td>Button family</td>
+<td><code>alpha</code>, <code>bgcolor</code>, <code>bgimg</code>, <code>bgimg_middle</code>, <code>border</code>, <code>content_offset</code>, <code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>padding</code>, <code>sound</code>, <code>textcolor</code></td>
+</tr>
+<tr>
+<td><code>image_button</code> family</td>
+<td>Button properties, plus <code>fgimg</code> and <code>fgimg_middle</code></td>
 </tr>
 <tr>
 <td><code>field</code>, <code>pwdfield</code>, <code>textarea</code></td>
 <td><code>border</code>, <code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>textcolor</code>, <code>halign</code>, <code>valign</code>, <code>editable</code></td>
-<td><code>valign</code> does not work for <code>field</code>, see <code>lua_api.md:3968-3973</code></td>
 </tr>
 <tr>
 <td><code>label</code>, <code>vertlabel</code></td>
 <td><code>font</code>, <code>font_size</code>, <code>noclip</code>, <code>textcolor</code></td>
-<td><code>halign</code>/<code>valign</code> only for area labels, which flow cannot make</td>
 </tr>
 <tr>
 <td><code>checkbox</code>, <code>dropdown</code></td>
 <td><code>noclip</code>, <code>sound</code>, <code>editable</code></td>
-<td></td>
 </tr>
 <tr>
 <td><code>tabheader</code></td>
-<td><code>noclip</code> (default <strong>true</strong>), <code>sound</code>, <code>textcolor</code></td>
-<td></td>
+<td><code>noclip</code>, <code>sound</code>, <code>textcolor</code></td>
 </tr>
 <tr>
 <td><code>table</code>, <code>textlist</code></td>
 <td><code>font</code>, <code>font_size</code>, <code>noclip</code></td>
-<td>Not <code>textcolor</code></td>
 </tr>
 <tr>
 <td><code>list</code></td>
 <td><code>noclip</code>, <code>size</code>, <code>spacing</code></td>
-<td><code>size</code> or <code>spacing</code> of 0 or less means the default</td>
 </tr>
 <tr>
 <td><code>box</code></td>
 <td><code>colors</code>, <code>bordercolors</code>, <code>borderwidths</code>, <code>noclip</code></td>
-<td>Only when the box has no <code>color</code>. All default to transparent and 0</td>
 </tr>
 <tr>
 <td><code>image</code>, <code>animated_image</code>, <code>item_image</code>, <code>scrollbar</code></td>
 <td><code>noclip</code></td>
-<td></td>
 </tr>
 <tr>
 <td><code>model</code></td>
 <td><code>bgcolor</code>, <code>noclip</code></td>
-<td></td>
 </tr>
 <tr>
 <td><code>hypertext</code></td>
-<td><code>sound</code> only</td>
-<td><code>bgcolor</code>, <code>border</code>, <code>bgimg</code> and <code>bgimg_middle</code> belong to <code>hypertip</code>, which flow cannot make. Styling <code>gui.Hypertext</code> with them does nothing</td>
+<td><code>sound</code></td>
 </tr>
 <tr>
-<td><code>container</code>, <code>hbox</code>, <code>vbox</code>, ...</td>
-<td>nothing</td>
-<td>Never looked up</td>
+<td>Containers and layout elements</td>
+<td>No style properties are used</td>
 </tr>
 </tbody>
 </table>
-<p><code>noclip</code> defaults to false for everything except <code>tabheader</code> (true), and for <code>image</code> and <code>box</code> in formspec versions below 3 (flow writes version 7).</p>
-<p>Value formats (from <code>StyleSpec.h</code> and <code>lua_api.md</code>): colors are ColorStrings; vectors (<code>size</code>, <code>spacing</code>, <code>content_offset</code>) are <code>"x,y"</code>; rectangles (<code>padding</code>, <code>bgimg_middle</code>, <code>fgimg_middle</code>) are <code>"x"</code>, <code>"x,y"</code> or <code>"x,y,x2,y2"</code>; <code>colors</code>, <code>bordercolors</code> and <code>borderwidths</code> take one, two or four comma separated values; booleans are <code>true</code>/<code>false</code>; <code>font</code> is a comma separated list such as <code>mono,bold</code>; <code>font_size</code> is <code>N</code>, <code>+N</code>, <code>-N</code> or <code>*N</code>.</p>
-<h2 id="styling-reference-style-versus-style_type"><code>style</code> versus <code>style_type</code></h2>
+<p>Some details worth noting:</p>
+<ul>
+<li><code>valign</code> does not work for a normal <code>field</code>.</li>
+<li><code>textcolor</code> is not used by <code>table</code> or <code>textlist</code>.</li>
+<li><code>tabheader</code> defaults to <code>noclip = true</code>; most other elements default to <code>false</code>.</li>
+<li><code>box</code> uses <code>colors</code>, <code>bordercolors</code>, and <code>borderwidths</code> only when its ordinary <code>color</code> is empty. The defaults for these style properties are transparent colors and zero border widths.</li>
+<li><code>gui.Hypertext</code> uses only <code>sound</code> from the styling properties. Background and border properties associated with Luanti's separate <code>hypertip</code> element do not style a Flow hypertext element.</li>
+<li>Containers do not read styles, and child elements do not inherit styles from them.</li>
+</ul>
+<p>For the complete list of supported properties and their formats, consult Luanti's <em>Styling Formspecs</em> documentation for the version of Luanti you are targeting.</p>
+<h2 id="styling-reference-property-value-formats">Property value formats</h2>
+<p>Common value formats include:</p>
+<table>
+<thead>
+<tr>
+<th>Property kind</th>
+<th>Format</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colors</td>
+<td>Luanti ColorString</td>
+<td><code>"red"</code>, <code>"#333333"</code>, <code>"#ffffffcc"</code></td>
+</tr>
+<tr>
+<td>Vectors</td>
+<td><code>"x,y"</code></td>
+<td><code>size = "2,2"</code>, <code>content_offset = "0,2"</code></td>
+</tr>
+<tr>
+<td>Rectangles</td>
+<td><code>"x"</code>, <code>"x,y"</code>, or <code>"x,y,x2,y2"</code></td>
+<td><code>padding = "4"</code>, <code>bgimg_middle = "8,8,8,8"</code></td>
+</tr>
+<tr>
+<td>Multiple colors or widths</td>
+<td>One, two, or four comma-separated values</td>
+<td><code>colors = "red,blue"</code>, <code>borderwidths = "2"</code></td>
+</tr>
+<tr>
+<td>Booleans</td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>border = false</code>, <code>noclip = true</code></td>
+</tr>
+<tr>
+<td>Fonts</td>
+<td>Comma-separated font options</td>
+<td><code>font = "mono,bold"</code></td>
+</tr>
+<tr>
+<td>Font size</td>
+<td><code>N</code>, <code>+N</code>, <code>-N</code>, or <code>*N</code></td>
+<td><code>font_size = "*1.2"</code></td>
+</tr>
+</tbody>
+</table>
+<p>When a value contains a comma or another formspec-special character, Flow escapes it while writing the formspec. You can therefore use the normal comma-separated value formats in Lua strings.</p>
+<h2 id="styling-reference-style-versus-guistyle-and-guistyletype"><code>style</code> versus <code>gui.Style</code> and <code>gui.StyleType</code></h2>
+<p>Use the inline <code>style</code> field for a style that belongs to one element. Use <code>gui.Style</code> for named elements and <code>gui.StyleType</code> for all elements of a given type.</p>
 <table>
 <thead>
 <tr>
@@ -5483,169 +5286,79 @@
 </thead>
 <tbody>
 <tr>
-<td>Written as</td>
-<td><code>style[]</code> or <code>style_type[]</code> (see above)</td>
-<td><code>style[]</code></td>
-<td><code>style_type[]</code></td>
-</tr>
-<tr>
-<td>Matches</td>
-<td>That one element</td>
+<td>Targets</td>
+<td>One element</td>
 <td>Elements with a given name</td>
-<td>Every element of a type</td>
+<td>Every later element of a type</td>
 </tr>
 <tr>
 <td>Position</td>
-<td>Flow puts it before the element</td>
-<td>Yours</td>
-<td>Yours</td>
+<td>Flow places it immediately before the element</td>
+<td>Appears where you place it</td>
+<td>Appears where you place it</td>
 </tr>
 <tr>
-<td>Resets</td>
-<td>Added for unnamed elements</td>
-<td>Never</td>
-<td>Never</td>
+<td>Automatic reset</td>
+<td>Yes, for unnamed elements</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Substyles and <code>$</code></td>
+<td>Inline <code>sel</code> shorthand</td>
 <td>Yes</td>
-<td>No, write the full selector</td>
-<td>No, write the full selector</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Affects Flow layout</td>
-<td>Yes (<code>font_size</code>, list <code>size</code>/<code>spacing</code>)</td>
+<td>Yes, for selected properties</td>
 <td>No</td>
 <td>No</td>
-</tr>
-<tr>
-<td>Embedded forms</td>
-<td>Already prefixed</td>
-<td>Prefixed</td>
-<td>Not prefixed</td>
 </tr>
 </tbody>
 </table>
-<p><code>gui.Style</code>/<code>gui.StyleType</code> are plain <code>formspec_ast</code> elements. Their <code>selectors</code> are copied unchanged (verified: <code>{"a", "b:hovered"}</code> gives <code>style[a,b:hovered;...]</code>, <code>"*"</code> and <code>"c:hovered+pressed"</code> are passed on). Both are invisible for layout (<code>layout.lua:251-261</code>). A legacy <code>name</code> field instead of <code>selectors</code> is also accepted by <code>formspec_ast</code>. An empty <code>selectors</code> list writes <code>style[;...]</code>, and an empty <code>props</code> writes <code>style[x]</code> (both verified output).</p>
-<h2 id="styling-reference-verified-examples">Verified examples</h2>
-<p>Output is trimmed to the style lines. Property order may differ.</p>
-<p><strong>Several properties, unnamed (label, text area, field).</strong></p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-3-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hi"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="nv">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mono,bold"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<p>For <code>gui.Style</code> and <code>gui.StyleType</code>, provide complete selectors yourself rather than using the inline <code>$</code> shorthand. For example:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-6-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Style</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-2"><span class="w">    </span><span class="nv">selectors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"save_button"</span><span class="p">,</span><span class="w"> </span><span class="s2">"save_button:hovered"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-6-3"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#333333"</span><span class="p">,</span>
+</span><span id="__span-6-4"><span class="w">    </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span>
+</span><span id="__span-6-5"><span class="p">}</span>
+</span><span id="__span-6-6">
+</span><span id="__span-6-7"><span class="nv">gui</span><span class="p">.</span><span class="py">StyleType</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-8"><span class="w">    </span><span class="nv">selectors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"button"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-6-9"><span class="w">    </span><span class="nv">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mono,bold"</span><span class="p">,</span>
+</span><span id="__span-6-10"><span class="p">}</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1">style_type[label;font=mono\,bold;textcolor=red]
-</span><span id="__span-4-2">label[0.3,0.5;Hi]
-</span><span id="__span-4-3">style_type[label;textcolor=;font=]
+<p>These style elements are not visible form elements and do not take up layout space. Place them before the elements they should affect.</p>
+<h2 id="styling-reference-styling-properties-that-also-affect-flow-layout">Styling properties that also affect Flow layout</h2>
+<p>Most style properties affect only how Luanti draws an element. Flow also reads a small number of top-level inline style properties when calculating layout. This can make the size Flow reserves differ from the size Luanti eventually draws.</p>
+<h3 id="styling-reference-font_size"><code>font_size</code></h3>
+<p>For labels, buttons, and the default text in fields, Flow uses <code>font_size</code> for layout only when the value is a string beginning with <code>*</code>:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-7-1"><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">font_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"*1.2"</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p><strong>Named text area, several properties.</strong></p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-5-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Textarea</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ta"</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-5-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"yellow"</span><span class="p">,</span><span class="w"> </span><span class="nv">halign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"center"</span><span class="p">,</span><span class="w"> </span><span class="nv">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<p>Other accepted Luanti font-size forms, such as <code>"16"</code>, <code>"+2"</code>, or <code>"-2"</code>, can change the drawn text size without changing the size Flow reserves. Field and checkbox labels do not use this Flow layout adjustment. A label with a fixed height also cannot use the adjustment in the same way.</p>
+<h3 id="styling-reference-list-size-and-spacing">List <code>size</code> and <code>spacing</code></h3>
+<p>For a list, Flow uses <code>size</code> and <code>spacing</code> for layout when each value is a pair of whole, non-negative numbers in the form <code>"N,N"</code>:</p>
+<div class="language-lua highlight"><pre><span></span><code><span id="__span-8-1"><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-2"><span class="w">    </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2,2"</span><span class="p">,</span>
+</span><span id="__span-8-3"><span class="w">    </span><span class="nv">spacing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0,0"</span><span class="p">,</span>
+</span><span id="__span-8-4"><span class="p">}</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1">style[ta;halign=center;border=false;textcolor=yellow]
-</span><span id="__span-6-2">textarea[0.3,0.3;3,1;ta;;]
-</span></code></pre></div>
-<p><strong>Checkbox.</strong> <code>gui.Checkbox{name = "cb", label = "Check", style = {sound = "click"}}</code> gives <code>style[cb;sound=click]</code>. Without a name it gives <code>style_type[checkbox;sound=click]</code>, the checkbox, then <code>style_type[checkbox;sound=]</code>.</p>
-<p><strong>Image button with a substyle.</strong> States work because it is a button.</p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-7-1"><span class="nv">gui</span><span class="p">.</span><span class="py">ImageButton</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ib"</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span>
-</span><span id="__span-7-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">bgimg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"b.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">fgimg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"c.png"</span><span class="p">,</span>
-</span><span id="__span-7-3"><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">fgimg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"d.png"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1">style[ib;bgimg=b.png;fgimg=c.png]
-</span><span id="__span-8-2">style[ib:hovered;fgimg=d.png]
-</span><span id="__span-8-3">image_button[0.3,0.3;1,1;a.png;ib;]
-</span></code></pre></div>
-<p><strong>Properties plus several substyles, several selectors.</strong></p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-9-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"m"</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-9-2"><span class="w">    </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#333"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"white"</span><span class="p">,</span>
-</span><span id="__span-9-3"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#555"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-9-4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$pressed, $focused"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#111"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"yellow"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-9-5"><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1">style[m;textcolor=white;bgcolor=#333]
-</span><span id="__span-10-2">style[m:hovered;bgcolor=#555]
-</span><span id="__span-10-3">style[m:pressed,m:focused;textcolor=yellow;bgcolor=#111]
-</span><span id="__span-10-4">button[0.3,0.3;1.6,0.8;m;M]
-</span></code></pre></div>
-<p><strong>Unnamed with <code>on_event</code> is named.</strong></p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-11-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="nv">on_event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="kr">end</span><span class="p">,</span>
-</span><span id="__span-11-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">bgcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"green"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1">style[_#0;bgcolor=red]
-</span><span id="__span-12-2">style[_#0:hovered;bgcolor=green]
-</span><span id="__span-12-3">button[0.3,0.3;1.6,0.8;_#0;A]
-</span></code></pre></div>
-<p><strong>Container (does nothing).</strong> <code>gui.VBox{style = {textcolor = "red"}, gui.Label{label = "inside"}}</code> gives <code>style_type[container;textcolor=red]</code> before <code>container[0.3,0.3]</code> and <code>style_type[container;textcolor=]</code> after <code>container_end[]</code>. The label is not red.</p>
-<p><strong>Label hack.</strong></p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-13-1"><span class="nv">gui</span><span class="p">.</span><span class="py">HBox</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">gui</span><span class="p">.</span><span class="py">Label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hacked"</span><span class="p">,</span><span class="w"> </span><span class="nv">expand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-</span><span id="__span-13-2"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">sel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"$hovered"</span><span class="p">,</span><span class="w"> </span><span class="nv">textcolor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"blue"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1">container[0,0]
-</span><span id="__span-14-2">style[_#;bgimg=;bgimg_pressed=]
-</span><span id="__span-14-3">style[_#:hovered,_#:pressed;bgimg=]
-</span><span id="__span-14-4">style_type[image_button;textcolor=red]
-</span><span id="__span-14-5">style_type[image_button:hovered;textcolor=blue]
-</span><span id="__span-14-6">image_button[0,0;1.26,0.4;blank.png;_#;hacked;;false]
-</span><span id="__span-14-7">style_type[image_button:hovered;textcolor=]
-</span><span id="__span-14-8">style_type[image_button;textcolor=]
-</span><span id="__span-14-9">image_button[0,0;1.26,0.4;blank.png;_#;;;false]
-</span><span id="__span-14-10">container_end[]
-</span></code></pre></div>
-<p>The <code>:hovered</code> line is written but never displays (client-verified), see <a href="#styling-reference-the-label-hack">The label hack</a>.</p>
-<p><strong>Images, boxes and lists (verified).</strong></p>
-<div class="language-lua highlight"><pre><span></span><code><span id="__span-15-1"><span class="nv">gui</span><span class="p">.</span><span class="py">Image</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"img1"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">noclip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-15-2"><span class="nv">gui</span><span class="p">.</span><span class="py">Image</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">texture_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a.png"</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">noclip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-15-3"><span class="nv">gui</span><span class="p">.</span><span class="py">Box</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"red"</span><span class="p">,</span><span class="w"> </span><span class="nv">borderwidths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-15-4"><span class="nv">gui</span><span class="p">.</span><span class="py">List</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">inventory_location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"current_player"</span><span class="p">,</span><span class="w"> </span><span class="nv">list_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main"</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-15-5"><span class="w">    </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2,2"</span><span class="p">,</span><span class="w"> </span><span class="nv">spacing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0,0"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1">style[img1;noclip=true]
-</span><span id="__span-16-2">image[...;a.png]
-</span><span id="__span-16-3">style_type[image;noclip=true]
-</span><span id="__span-16-4">image[...;a.png]
-</span><span id="__span-16-5">style_type[image;noclip=]
-</span><span id="__span-16-6">style_type[box;colors=red;borderwidths=2]
-</span><span id="__span-16-7">box[...;]
-</span><span id="__span-16-8">style_type[box;colors=;borderwidths=]
-</span><span id="__span-16-9">style_type[list;size=2\,2;spacing=0\,0]
-</span><span id="__span-16-10">list[current_player;main;...;2,1]
-</span><span id="__span-16-11">style_type[list;size=;spacing=]
-</span></code></pre></div>
-<p>The first image is styled by the name <code>img1</code>, but the engine matches images by texture name, so only the second image gets <code>noclip</code>. Flow's layout reads the list's <code>size</code> and <code>spacing</code> here (<code>layout.lua:108-123</code>).</p>
-<p><strong>Hidden elements.</strong> <code>gui.Button{visible = false, style = {...}}</code> writes nothing, not even its style elements.</p>
-<h2 id="styling-reference-previously-undocumented-behaviour-summary">Previously undocumented behaviour (summary)</h2>
-<ul>
-<li>Unnamed elements with <code>on_event</code> are styled by their automatic name and are not reset.</li>
-<li>Labels, vertical labels, boxes, lists and item images cannot be styled by name, and images are matched by texture name.</li>
-<li>Stretched labels become <code>image_button</code>s and take their style with them. Only <code>hbox</code> <code>expand</code> does this, and a named label loses its name.</li>
-<li>Containers and layout boxes ignore styles; nothing cascades to children.</li>
-<li>States other than <code>focused</code>, <code>hovered</code>, <code>pressed</code> (and <code>default</code>) do not exist, and only buttons use them.</li>
-<li>Whitespace is allowed around a whole <code>sel</code> item but not around <code>+</code> or after <code>$</code>.</li>
-<li>A top-level <code>sel</code> is ignored only when there are substyles, and then it is emitted escaped (<code>sel=\$hovered</code>).</li>
-<li><code>$hovered</code>/<code>$pressed</code> substyles on a label-hack label are written but never shown.</li>
-<li>A hovered button also takes <code>:focused</code> and <code>:focused+hovered</code> styles; <code>pressed</code> combinations need a real press.</li>
-<li><code>gui.Hypertext</code> only reads <code>sound</code>.</li>
-<li>Box <code>colors</code> and <code>bordercolors</code> default to transparent.</li>
-<li>Flow's reset also undoes your own earlier <code>gui.StyleType</code> values for later elements.</li>
-</ul>
-<h2 id="styling-reference-potential-bugs">Potential bugs</h2>
-<p>These were found while writing this page and are <strong>not fixed</strong>.</p>
+<p>Luanti accepts additional forms, including decimals and a single number, but Flow does not use those forms when calculating the list's layout. In those cases, the displayed list and Flow's reserved size may not agree.</p>
+<p>Only top-level properties in an inline style table affect Flow's layout calculation. Properties inside substyles do not change the reserved size.</p>
+<h2 id="styling-reference-practical-checklist">Practical checklist</h2>
+<p>When a style does not behave as expected, check the following:</p>
 <ol>
-<li><strong>A substyle without <code>sel</code> crashes.</strong> <code>style = {{bgcolor = "green"}}</code> raises <code>init.lua:200: attempt to index field 'sel' (a nil value)</code>.</li>
-<li><strong>One invalid selector can drop valid ones.</strong> In <code>sel = "hovered, $pressed"</code> the first item is invalid, so <code>selectors[1]</code> stays nil while <code>selectors[2]</code> is set (<code>init.lua:136-142</code>). <code>formspec_ast</code> walks the list with <code>ipairs</code>, so it writes <code>style_type[;bgcolor=...]</code> and the valid <code>$pressed</code> is lost. Using <code>selectors[#selectors + 1]</code> would avoid the hole.</li>
-<li><strong>A named element whose selectors are all invalid writes <code>style[;props]</code>.</strong> Verified output. From the engine source, an empty name is what unnamed buttons, labels, lists, boxes and item images are looked up with (<code>getStyleForElement(..., "")</code>), so that style would apply to all later elements of that kind and is never reset. Client-verified: <code>style[;bgcolor=#00ff00]</code> colored a later unnamed button, an unnamed label and a box, and left a named button alone. <code>style_type[;...]</code> (bug 2) matches nothing, so it is harmless. An unnamed element's own <code>style[;...]</code> reset has the same empty name, so it would also reset values an earlier <code>gui.Style{selectors = {""}}</code> set.</li>
-<li><strong>Design note:</strong> the reset after an unnamed element also undoes earlier <code>gui.StyleType</code> values, including state selectors.</li>
-<li><strong>Documentation tooling:</strong> <code>generate_docs.py</code> writes <code>docs/elements.md</code>, but this repository has <code>docs/functional-elements.md</code>.</li>
-<li><strong>Label-hack labels ignore their hover and press styles.</strong> The overlay button (<code>expand.lua:56</code>) sits on top of the styled one, so the styled button is never hovered or pressed (client-verified). Fix idea: put the style on the overlay as well, or drop the overlay and keep the click blocking some other way.</li>
-<li><strong>A named label-hack label loses its name.</strong> Both replacement buttons are named <code>_#</code>, so the label cannot be selected by name.</li>
-<li><strong><code>sel = ""</code> writes an empty selector list.</strong> Unnamed elements get <code>style_type[;...]</code> plus a reset (harmless), named elements get <code>style[;...]</code> (leaks, see 3). Checking <code>#selectors &gt; 0</code> before inserting would avoid it.</li>
-<li><strong>Standalone <code>formspec_ast</code> does not escape <code>$</code>.</strong> Its fallback <code>core.formspec_escape</code> (used outside Luanti, for example in test harnesses) differs from the engine's, which also escapes <code>$</code>. Test harnesses should use the engine's function.</li>
+<li>Is the style declaration placed before the element?</li>
+<li>Does the element use the property you are setting?</li>
+<li>Is the element styled by its name or by its type? Remember that labels, boxes, lists, item images, and images have special name lookup behavior.</li>
+<li>Is an inline style on an unnamed element resetting a value from an earlier <code>gui.StyleType</code> declaration?</li>
+<li>Are you applying a state to a button? Only the button family responds to <code>focused</code>, <code>hovered</code>, and <code>pressed</code>.</li>
+<li>Does the state selector use the exact syntax, with <code>$</code> for inline substyles and no whitespace around <code>+</code>?</li>
+<li>Has a stretched label become an <code>image_button</code>?</li>
+<li>Does a special layout-related property use the format Flow recognizes, not merely a format Luanti accepts?</li>
 </ol>
-<h2 id="styling-reference-game-prepend">Game prepend</h2>
-<p>A game can set <code>player:set_formspec_prepend()</code>. Skyblock Zero's theme code does, with per-state <code>bgimg</code> styles for buttons and a <code>style_type[box;...]</code> color. That text is placed before every form's own elements, so:</p>
-<ul>
-<li>Any form without <code>no_prepend[]</code> starts with those styles, and Flow's resets only clear the properties Flow wrote (for example <code>bgcolor</code>), not the theme's <code>bgimg</code>.</li>
-<li><code>no_prepend[]</code> must come directly after <code>size[]</code> and <strong>before</strong> <code>real_coordinates[true]</code> (<code>lua_api.md</code>, "Elements"). In any other position it is silently ignored, which makes tests show the game's theme instead of engine defaults.</li>
-<li>Defaults quoted on this page (invisible <code>box</code>, grey default buttons, and so on) are engine defaults, as seen with <code>no_prepend[]</code>.</li>
-</ul></section></section>
+<p>When in doubt, check the Luanti documentation for the exact engine version in use. Flow forwards most styling properties to the engine, and the set of recognized properties and their behavior is determined by Luanti.</p></section></section>
                     <section class='print-page md-section' id='section-5' heading-number='5'>
                         <h1>Other Features<a class='headerlink' href='#section-5' title='Permanent link'></a>
                         </h1>
